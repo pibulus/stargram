@@ -95,31 +95,15 @@ Analytics are disabled unless `POSTHOG_KEY` is present. Event names:
 - `horoscope_viewed`
 - `error_occurred`
 
-## Deployment
+## Deployment (CHONK `:9012` — evacuated from Deno Deploy 2026-11-24)
 
-```bash
-deno task check
-deno task build
-git push origin main
-```
-
-Manual deploy fallback:
-
-```bash
-deno task build && DENO_DEPLOY_TOKEN="$DENO_DEPLOY_TOKEN_NEW" deno deploy --prod --non-interactive  # verified 2026-08-09; deployctl/classic died 2026-07-20
-```
-
-Canonical URL: `https://stargram.app`
+`https://stargram.app` runs on **CHONK** (`stargram.service` on `:9012`, `/etc/stargram.env`, persistent SQLite KV at `/home/pibulus/apps-data/stargram/kv.sqlite3`) behind Cloudflare Tunnel. Never deploy back to Deno Deploy (sunsets April 2027). See `~/.claude/DEPLOY-MAP.md`.
 
 Prove what is live:
 
 ```bash
 curl -s https://stargram.app/version.json
 ```
-
-`deploymentId` changes on every deploy. `commit` reads `unknown` on this lane,
-because Deno Deploy runs `main.ts` and never executes a build step — that is
-honest, not broken.
 
 ## Docs
 
