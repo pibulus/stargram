@@ -2,6 +2,8 @@
 
 Your horoscope as shareable cosmic art.
 
+![Stargram CRT cosmic horoscope terminal](screenshots/hero.png)
+
 Stargram is a little mystical terminal: simple, fast, a bit haunted, a bit
 funny, and grounded in real cosmic signals where possible.
 
