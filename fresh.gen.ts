@@ -4,6 +4,7 @@
 
 import * as $_404 from "./routes/_404.tsx";
 import * as $_app from "./routes/_app.tsx";
+import * as $_middleware from "./routes/_middleware.ts";
 import * as $api_cosmic_context from "./routes/api/cosmic-context.ts";
 import * as $api_horoscope from "./routes/api/horoscope.ts";
 import * as $index from "./routes/index.tsx";
@@ -23,6 +24,7 @@ const manifest = {
   routes: {
     "./routes/_404.tsx": $_404,
     "./routes/_app.tsx": $_app,
+    "./routes/_middleware.ts": $_middleware,
     "./routes/api/cosmic-context.ts": $api_cosmic_context,
     "./routes/api/horoscope.ts": $api_horoscope,
     "./routes/index.tsx": $index,

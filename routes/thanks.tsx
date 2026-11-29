@@ -1,9 +1,16 @@
+import { Head } from "$fresh/runtime.ts";
+
 export default function Thanks() {
   return (
-    <div
-      class="min-h-screen flex flex-col items-center justify-center p-8 relative overflow-hidden"
-      style="background: var(--color-base-gradient, var(--color-base, #FAF9F6))"
-    >
+    <>
+      <Head>
+        <title>Thanks • Stargram</title>
+        <meta name="robots" content="noindex, nofollow" />
+      </Head>
+      <div
+        class="min-h-screen flex flex-col items-center justify-center p-8 relative overflow-hidden"
+        style="background: var(--color-base-gradient, var(--color-base, #FAF9F6))"
+      >
       {/* Confetti particles */}
       <div class="absolute inset-0 pointer-events-none">
         {Array.from({ length: 50 }).map((_, i) => (
@@ -181,5 +188,6 @@ export default function Thanks() {
         `}
       </style>
     </div>
+    </>
   );
 }

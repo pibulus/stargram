@@ -11,6 +11,7 @@
 import { FreshContext } from "$fresh/server.ts";
 import { getReading } from "../../utils/oracle/ritual.ts";
 import { type Period } from "../../utils/oracle/compose.ts";
+import { enforceRateLimit } from "../../utils/rateLimit.ts";
 
 const VALID_SIGNS = [
   "aries",
@@ -45,7 +46,7 @@ function jsonResponse(
 
 export const handler = async (
   req: Request,
-  _ctx: FreshContext,
+  ctx: FreshContext,
 ): Promise<Response> => {
   if (req.method !== "GET") {
     return new Response(JSON.stringify({ error: "Method not allowed" }), {
@@ -53,6 +54,9 @@ export const handler = async (
       headers: { "Content-Type": "application/json", "Allow": "GET" },
     });
   }
+
+  const limited = enforceRateLimit(req, ctx, { bucket: "horoscope", max: 60 });
+  if (limited) return limited;
 
   const url = new URL(req.url);
   const sign = url.searchParams.get("sign")?.toLowerCase();
@@ -86,9 +90,9 @@ export const handler = async (
     return jsonResponse(
       {
         error: "The oracle is silent",
-        message: error instanceof Error ? error.message : "Unknown error",
       },
       500,
+      "no-store",
     );
   }
 };

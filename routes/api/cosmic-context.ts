@@ -4,11 +4,8 @@
 
 import { FreshContext } from "$fresh/server.ts";
 import { getZodiacSign } from "../../utils/zodiac.ts";
-import {
-  getNearestVisitor,
-  getSpaceWeather,
-  type Visitor,
-} from "../../utils/oracle/live-sky.ts";
+import { liveSky, type Visitor } from "../../utils/oracle/live-sky.ts";
+import { enforceRateLimit } from "../../utils/rateLimit.ts";
 
 const TIME_ZONE = "Australia/Melbourne";
 const SYNODIC_MONTH_DAYS = 29.530588853;
@@ -259,7 +256,7 @@ function buildLoadingLines({
 
 export const handler = async (
   req: Request,
-  _ctx: FreshContext,
+  ctx: FreshContext,
 ): Promise<Response> => {
   if (req.method !== "GET") {
     return jsonResponse(
@@ -268,6 +265,12 @@ export const handler = async (
       "no-store",
     );
   }
+
+  const limited = enforceRateLimit(req, ctx, {
+    bucket: "cosmic-context",
+    max: 60,
+  });
+  if (limited) return limited;
 
   const url = new URL(req.url);
   const sign = url.searchParams.get("sign")?.toLowerCase() ?? "";
@@ -286,10 +289,7 @@ export const handler = async (
   const moon = getMoonPhase(now);
   const discordianDate = getDiscordianDate(now);
   const slackRoll = rollDie(23);
-  const [spaceWeather, visitor] = await Promise.all([
-    getSpaceWeather(),
-    getNearestVisitor(),
-  ]);
+  const { weather: spaceWeather, visitor } = await liveSky();
   const glitchLevel = getGlitchLevel(spaceWeather?.kp ?? 0, slackRoll, visitor);
   const corruptionGlyphs = makeGlyphs(slackRoll, glitchLevel);
   const charm = chooseCharm(slackRoll, visitor, moon.tone);
@@ -302,37 +302,41 @@ export const handler = async (
     slackRoll,
   });
 
-  return jsonResponse({
-    success: true,
-    data: {
-      generatedAt: now.toISOString(),
-      timezone: TIME_ZONE,
-      sign,
-      element: zodiac.element,
-      period,
-      moon,
-      discordianDate,
-      slackRoll: {
-        die: "d23",
-        value: slackRoll,
-      },
-      spaceWeather,
-      nearestVisitor: visitor,
-      glitchLevel,
-      corruptionGlyphs,
-      charm,
-      microTheme: {
-        phase: moon.tone,
+  return jsonResponse(
+    {
+      success: true,
+      data: {
+        generatedAt: now.toISOString(),
+        timezone: TIME_ZONE,
+        sign,
         element: zodiac.element,
-      },
-      loadingLines,
-      sources: {
-        moon: "local lunar phase calculation",
-        discordianDate: "local Discordian calendar calculation",
-        slackRoll: "crypto random d23 roll",
-        spaceWeather: "NOAA SWPC",
-        nearestVisitor: "NASA/JPL SBDB CAD",
+        period,
+        moon,
+        discordianDate,
+        slackRoll: {
+          die: "d23",
+          value: slackRoll,
+        },
+        spaceWeather,
+        nearestVisitor: visitor,
+        glitchLevel,
+        corruptionGlyphs,
+        charm,
+        microTheme: {
+          phase: moon.tone,
+          element: zodiac.element,
+        },
+        loadingLines,
+        sources: {
+          moon: "local lunar phase calculation",
+          discordianDate: "local Discordian calendar calculation",
+          slackRoll: "crypto random d23 roll",
+          spaceWeather: "NOAA SWPC",
+          nearestVisitor: "NASA/JPL SBDB CAD",
+        },
       },
     },
-  });
+    200,
+    "public, max-age=300",
+  );
 };

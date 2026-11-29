@@ -3,7 +3,6 @@ import { type PageProps } from "$fresh/server.ts";
 import { KofiModal } from "../islands/KofiModal.tsx";
 import { AboutModal } from "../islands/AboutModal.tsx";
 import InstallPrompt from "../islands/InstallPrompt.tsx";
-import { StructuredData } from "../components/StructuredData.tsx";
 
 export default function App({ Component }: PageProps) {
   // Pass env vars to client for analytics (only public keys)
@@ -19,7 +18,7 @@ export default function App({ Component }: PageProps) {
         <script
           defer
           src="https://hits.madebypablo.app/beacon.js"
-          data-site="stargram.pibulus.deno.net"
+          data-site="stargram.app"
         >
         </script>
         <meta
@@ -33,9 +32,6 @@ export default function App({ Component }: PageProps) {
           name="description"
           content="A hyperdimensional terminal that sources fortunes from the cosmos — real sky signals, purple phosphor, a bit haunted, a bit funny."
         />
-
-        {/* Canonical URL */}
-        <link rel="canonical" href="https://stargram.app" />
 
         {/* PWA & iOS App Meta Tags */}
         <meta name="application-name" content="Stargram" />
@@ -59,7 +55,7 @@ export default function App({ Component }: PageProps) {
           content="A hyperdimensional terminal that sources fortunes from the cosmos — real sky signals, purple phosphor, a bit haunted, a bit funny."
         />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://stargram.app" />
+        <meta property="og:url" content="https://stargram.app/" />
         <meta
           property="og:image"
           content="https://stargram.app/og-card.png"
@@ -200,9 +196,6 @@ export default function App({ Component }: PageProps) {
             __html: `window.ENV = ${JSON.stringify(analyticsEnv)};`,
           }}
         />
-
-        {/* Structured Data for SEO */}
-        <StructuredData />
       </head>
       <body>
         {/* Skip to content link for keyboard users */}

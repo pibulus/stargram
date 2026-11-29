@@ -1,3 +1,4 @@
+// deno-lint-ignore-file react-no-danger
 /**
  * 🔍 Structured Data Component
  *
@@ -20,7 +21,7 @@ export function StructuredData({ horoscope }: StructuredDataProps) {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Stargram",
-    "url": "https://stargram.app",
+    "url": "https://stargram.app/",
     "description":
       "A hyperdimensional terminal that sources fortunes from the cosmos — real sky signals, purple phosphor, a bit haunted, a bit funny.",
     "applicationCategory": "LifestyleApplication",
@@ -53,7 +54,7 @@ export function StructuredData({ horoscope }: StructuredDataProps) {
       "publisher": {
         "@type": "Organization",
         "name": "Stargram",
-        "url": "https://stargram.app",
+        "url": "https://stargram.app/",
       },
     }
     : null;
@@ -64,8 +65,11 @@ export function StructuredData({ horoscope }: StructuredDataProps) {
     : organizationSchema;
 
   return (
-    <script type="application/ld+json">
-      {JSON.stringify(structuredData, null, 2)}
-    </script>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(structuredData).replaceAll("<", "\\u003c"),
+      }}
+    />
   );
 }

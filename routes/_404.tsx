@@ -5,6 +5,7 @@ export default function Error404() {
     <>
       <Head>
         <title>404 - The signal doesn't reach here</title>
+        <meta name="robots" content="noindex, nofollow" />
       </Head>
       <div
         class="min-h-[100dvh] flex items-center justify-center px-4 py-8 font-mono"
