@@ -178,6 +178,11 @@ export default function App({ Component }: PageProps) {
             user-select: none;
           }
 
+          a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+            outline: 2.5px solid #c4b5fd;
+            outline-offset: 2px;
+          }
+
           /* Respect reduced motion preferences */
           @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
@@ -208,8 +213,8 @@ export default function App({ Component }: PageProps) {
             left: "1rem",
             zIndex: 99999,
             padding: "0.5rem 1rem",
-            backgroundColor: "var(--color-accent)",
-            color: "var(--color-text)",
+            backgroundColor: "#6d28d9",
+            color: "#faf9f6",
             borderRadius: "0.5rem",
             fontFamily: "JetBrains Mono, monospace",
             fontWeight: "bold",

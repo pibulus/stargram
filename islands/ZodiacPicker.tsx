@@ -927,15 +927,17 @@ export default function ZodiacPicker() {
             class="shrink-0 flex items-center gap-3 px-4 sm:px-8 py-3 border-b-[3px] sm:border-b-4 terminal-content-wrapper"
             style="border-color: rgba(0, 255, 65, 0.18); background: rgba(0, 0, 0, 0.8);"
           >
-            <div class="flex gap-2 items-center">
+            <div class="flex gap-0.5 items-center">
               <button
                 type="button"
                 onClick={handleBackToPicker}
                 onMouseEnter={() => sounds.hover()}
-                class="w-3 h-3 rounded-full bg-[#ff5f56] transition-all hover:scale-125 hover:shadow-[0_0_8px_#ff5f56] active:scale-90 focus:outline-none cursor-pointer"
+                class="w-9 h-9 -m-1.5 flex items-center justify-center rounded-full transition-all hover:scale-110 active:scale-90 cursor-pointer"
                 title="Back to front page"
                 aria-label="Back to front page"
-              />
+              >
+                <span class="w-3 h-3 rounded-full bg-[#ff5f56]" aria-hidden="true" />
+              </button>
               <button
                 type="button"
                 onClick={() => {
@@ -946,22 +948,26 @@ export default function ZodiacPicker() {
                   }
                 }}
                 onMouseEnter={() => sounds.hover()}
-                class="w-3 h-3 rounded-full bg-[#ffbd2e] transition-all hover:scale-125 hover:shadow-[0_0_8px_#ffbd2e] active:scale-90 focus:outline-none cursor-pointer"
+                class="w-9 h-9 -m-1.5 flex items-center justify-center rounded-full transition-all hover:scale-110 active:scale-90 cursor-pointer"
                 title={currentMode.value === "horoscope"
                   ? "Minimize to front page"
                   : "Surprise random sign"}
                 aria-label={currentMode.value === "horoscope"
                   ? "Minimize to front page"
                   : "Surprise random sign"}
-              />
+              >
+                <span class="w-3 h-3 rounded-full bg-[#ffbd2e]" aria-hidden="true" />
+              </button>
               <button
                 type="button"
                 onClick={handleToggleFullscreen}
                 onMouseEnter={() => sounds.hover()}
-                class="w-3 h-3 rounded-full bg-[#27c93f] transition-all hover:scale-125 hover:shadow-[0_0_8px_#27c93f] active:scale-90 focus:outline-none cursor-pointer"
+                class="w-9 h-9 -m-1.5 flex items-center justify-center rounded-full transition-all hover:scale-110 active:scale-90 cursor-pointer"
                 title="Toggle fullscreen"
                 aria-label="Toggle fullscreen"
-              />
+              >
+                <span class="w-3 h-3 rounded-full bg-[#27c93f]" aria-hidden="true" />
+              </button>
             </div>
             <button
               type="button"

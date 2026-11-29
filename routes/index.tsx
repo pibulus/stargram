@@ -20,6 +20,7 @@ export default function Home() {
         <BackgroundCanvas />
 
         <div class="relative z-10 flex flex-col flex-1 min-h-0 w-full">
+          <h1 class="sr-only">Stargram — The Hyperdimensional Horoscope Terminal</h1>
           {/* Global atmospheric effects removed for crisper terminal */}
 
           {/* Check if first visit and show welcome */}

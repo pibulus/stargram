@@ -88,28 +88,34 @@ export function WelcomeModal() {
               class="flex items-center gap-3 px-6 py-3 border-b-3"
               style="border-color: rgba(139, 92, 246, 0.3); background: rgba(0, 0, 0, 0.9);"
             >
-              <div class="flex gap-2 items-center">
+              <div class="flex gap-0.5 items-center">
                 <button
                   type="button"
                   onClick={handleStart}
                   onMouseEnter={() => sounds.hover()}
-                  class="w-3 h-3 rounded-full bg-[#ff5f56] transition-all hover:scale-125 hover:shadow-[0_0_8px_#ff5f56] active:scale-90 focus:outline-none cursor-pointer"
+                  class="w-9 h-9 -m-1.5 flex items-center justify-center rounded-full transition-all hover:scale-110 active:scale-90 cursor-pointer"
                   title="Close welcome"
                   aria-label="Close welcome dialog"
-                />
+                >
+                  <span class="w-3 h-3 rounded-full bg-[#ff5f56]" aria-hidden="true" />
+                </button>
                 <button
                   type="button"
                   onClick={handleStart}
                   onMouseEnter={() => sounds.hover()}
-                  class="w-3 h-3 rounded-full bg-[#ffbd2e] transition-all hover:scale-125 hover:shadow-[0_0_8px_#ffbd2e] active:scale-90 focus:outline-none cursor-pointer"
+                  class="w-9 h-9 -m-1.5 flex items-center justify-center rounded-full transition-all hover:scale-110 active:scale-90 cursor-pointer"
                   title="Close welcome"
                   aria-label="Close welcome dialog"
-                />
-                <span class="w-3 h-3 rounded-full bg-[#27c93f] opacity-60" />
+                >
+                  <span class="w-3 h-3 rounded-full bg-[#ffbd2e]" aria-hidden="true" />
+                </button>
+                <span class="w-9 h-9 -m-1.5 flex items-center justify-center" aria-hidden="true">
+                  <span class="w-3 h-3 rounded-full bg-[#27c93f] opacity-60" />
+                </span>
               </div>
               <div
                 class="text-sm font-mono tracking-wider uppercase"
-                style="color: #8B5CF6;"
+                style="color: #c4b5fd;"
               >
                 ~/cosmic/welcome.sh
               </div>
@@ -119,8 +125,9 @@ export function WelcomeModal() {
             <div class="p-4 sm:p-8 space-y-5 sm:space-y-6">
               {/* ASCII Title */}
               <pre
+                aria-hidden="true"
                 class="font-mono text-center text-[5px] min-[390px]:text-[5.7px] sm:text-sm leading-tight mb-3 sm:mb-4 overflow-hidden"
-                style="color: #8B5CF6; text-shadow: 0 0 12px rgba(139, 92, 246, 0.6);"
+                style="color: #c4b5fd; text-shadow: 0 0 12px rgba(139, 92, 246, 0.6);"
               >{`
 ███████╗████████╗ █████╗ ██████╗  ██████╗ ██████╗  █████╗ ███╗   ███╗
 ██╔════╝╚══██╔══╝██╔══██╗██╔══██╗██╔════╝ ██╔══██╗██╔══██╗████╗ ████║
@@ -131,25 +138,25 @@ export function WelcomeModal() {
               `}</pre>
 
               <div class="space-y-4 font-mono">
-                <p class="text-sm" style="color: rgba(139, 92, 246, 0.9);">
-                  <span style="color: #00FF41;">$</span>{" "}
+                <p class="text-sm" style="color: #ddd6fe;">
+                  <span style="color: #4ade80;" aria-hidden="true">$</span>{" "}
                   Horoscopes that look as good as they read
                 </p>
 
                 {/* AI-Free Badge */}
                 <div
                   class="p-4 border-2 rounded-xl"
-                  style="background: rgba(139, 92, 246, 0.1); border-color: rgba(139, 92, 246, 0.3);"
+                  style="background: rgba(139, 92, 246, 0.14); border-color: rgba(196, 181, 253, 0.35);"
                 >
                   <p
                     class="text-sm font-bold text-center"
-                    style="color: #EC4899;"
+                    style="color: #f472b6;"
                   >
                     COMPUTED, NOT SCRAPED
                   </p>
                   <p
                     class="text-xs text-center mt-2"
-                    style="color: rgba(139, 92, 246, 0.8);"
+                    style="color: #ddd6fe;"
                   >
                     Real planetary math, divined nightly at 1:33am.<br />
                     One reading per day. Same sky for everyone.
@@ -158,16 +165,16 @@ export function WelcomeModal() {
 
                 {/* Features as terminal commands */}
                 <div class="space-y-2 text-xs sm:text-sm">
-                  <p style="color: rgba(139, 92, 246, 0.7);">
-                    <span style="color: #00FF41;">{">"}</span>{" "}
+                  <p style="color: #c4b5fd;">
+                    <span style="color: #4ade80;" aria-hidden="true">{">"}</span>{" "}
                     Pick your sign (daily/weekly/monthly)
                   </p>
-                  <p style="color: rgba(139, 92, 246, 0.7);">
-                    <span style="color: #00FF41;">{">"}</span>{" "}
+                  <p style="color: #c4b5fd;">
+                    <span style="color: #4ade80;" aria-hidden="true">{">"}</span>{" "}
                     Watch cosmic typewriter effect
                   </p>
-                  <p style="color: rgba(139, 92, 246, 0.7);">
-                    <span style="color: #00FF41;">{">"}</span>{" "}
+                  <p style="color: #c4b5fd;">
+                    <span style="color: #4ade80;" aria-hidden="true">{">"}</span>{" "}
                     Get random lucky numbers + vibes
                   </p>
                 </div>
@@ -178,16 +185,16 @@ export function WelcomeModal() {
                   onClick={handleStart}
                   onMouseEnter={() => sounds.hover()}
                   class="w-full min-h-[52px] px-5 sm:px-6 py-4 border-3 rounded-xl font-mono font-bold text-sm sm:text-base transition-all hover:scale-105 active:scale-95"
-                  style="background: rgba(139, 92, 246, 0.2); color: #8B5CF6; border-color: #8B5CF6; box-shadow: 0 0 16px rgba(139, 92, 246, 0.4);"
+                  style="background: rgba(109, 40, 217, 0.55); color: #f5f3ff; border-color: #c4b5fd; box-shadow: 0 0 16px rgba(139, 92, 246, 0.4);"
                   aria-label="Start exploring horoscopes"
                 >
-                  <span style="color: #00FF41;">{">"}</span>CHECK THE STARS
+                  <span style="color: #4ade80;" aria-hidden="true">{">"}</span>{" "}CHECK THE STARS
                 </button>
 
                 {/* Footer */}
                 <p
                   class="text-center text-xs"
-                  style="color: rgba(139, 92, 246, 0.6);"
+                  style="color: #c4b5fd;"
                 >
                   Quick. Free. Yours.
                 </p>
