@@ -23,3 +23,7 @@ node_modules/
 /*.jpeg
 /*.png
 /docs/screenshots/
+
+# Local agent & ops notes (untracked on GitHub)
+CLAUDE.md
+.launch-hints.yaml
