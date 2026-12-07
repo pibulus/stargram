@@ -458,7 +458,7 @@ if (!AS_JSON) {
   ).size;
   metrics.flavour = {
     meanDistinctImageDomainsPerDay: meanDistinct,
-    imageDomainCount: 12,
+    imageDomainCount: 16,
     distinctDrawSeeds: distinctDraws,
   };
   const dayDistinctShapes = [...byDay.values()].map((rs) =>
@@ -477,9 +477,9 @@ if (!AS_JSON) {
   if (!AS_JSON) {
     h2("5. PER-SIGN FLAVOUR — the parts that DO differ by sign");
     console.log(
-      `   structural templates: 4 available, mean ${
+      `   structural templates: 6 available, mean ${
         meanShapes.toFixed(1)
-      }/4 distinct across the 12 signs on a given day`,
+      }/6 distinct across the 12 signs on a given day`,
     );
     console.log(
       `   readings anchored on a FAST (news) aspect: ${pct(fastShare)}`,
@@ -503,12 +503,12 @@ if (!AS_JSON) {
       `   days with a sign ingress in range: ${ingressDays}/${dayRows.length}`,
     );
     console.log(
-      `   image domains: 12 available, mean ${
+      `   image domains: 16 available, mean ${
         meanDistinct.toFixed(1)
-      }/12 distinct across the 12 signs on a given day`,
+      }/16 distinct across the 12 signs on a given day`,
     );
     console.log(
-      `   (random draw from 12 predicts ~7.6 distinct, so ~4 signs a day share a domain)`,
+      `   (random draw from 16 predicts ~8.7 distinct across 12 signs)`,
     );
     console.log(
       `   daily draw: ${distinctDraws} unique (sign,date) seeds — tarot 78x2 * hex 64 * runes`,

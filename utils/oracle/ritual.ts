@@ -21,11 +21,11 @@ import { type Sky } from "./sky.ts";
 import { speakReading } from "./voice.ts";
 
 /**
- * Where a reading came from. The outside sources lead now (2026-11-02): the
- * readings Pablo actually reads are the ones his `horoscope` alias prints, and
- * the local voice had drifted into samey "let it be" poetry. Order of
- * preference lives in sources.ts; the oracle still owns the sky packet and
- * still speaks whenever the APIs are quiet.
+ * Where a reading came from. The entropy Oracle leads across daily, weekly,
+ * and monthly readings — computed ephemeris, live space weather, and seeded
+ * omens with rotating voice lenses (2026-12-07). External horoscope APIs stay
+ * wired as the resilient second tier if the Gemini key is absent or offline,
+ * and the deterministic composer remains the never-blank floor.
  */
 type ReadingSource = ExternalSource | "oracle-voice" | "oracle-fallback";
 
@@ -53,7 +53,8 @@ const JOURNAL_KEY = ["oracle-journal"];
 // chain, change the voice, change this, and the fix is live in seconds instead
 // of waiting for 1:33am. The old keys age out on their own expiresIn.
 //   v2 — external reading APIs lead (2026-11-02)
-const READING_SCHEMA = "v2";
+//   v3 — entropy-first oracle voice leads with loosened lenses (2026-12-07)
+const READING_SCHEMA = "v3";
 // One line per rite used to mean one line for ARIES per rite — the other
 // eleven signs were never recorded, so the Oracle's memory of itself was a
 // twelfth of what it had written (docs/ORACLE_AUDIT.md). All twelve are
@@ -104,7 +105,7 @@ async function readJournal(kv: Deno.Kv | null): Promise<string[]> {
   return entry.value ?? [];
 }
 
-/** Divine one (period, sign) reading right now. APIs first, voice second, floor last. */
+/** Divine one (period, sign) reading right now. Entropy voice first, external API second, floor last. */
 export async function divineSign(
   period: Period,
   signName: string,
@@ -118,9 +119,36 @@ export async function divineSign(
   const sky = options.sky ?? buildSky(now);
   const packet = await buildPacket(sky, sign, period, now);
 
-  // 1. A working astrologer already wrote today's reading.
+  // 1. The entropy Oracle speaks directly from the computed sky + omens.
+  const journal = await readJournal(kv);
+  const spoken = await speakReading(packet, sign, [
+    ...journal,
+    ...(options.recent ?? []),
+    ...recentOpeners,
+  ]);
+  if (spoken) {
+    rememberOpener(spoken);
+    return {
+      date: packet.dateKey,
+      period,
+      sign: sign.name,
+      horoscope: spoken,
+      horoscope_data: spoken,
+      source: "oracle-voice",
+      packet,
+      generatedAt: new Date().toISOString(),
+    };
+  }
+
+  // 2. Fallback to external horoscope APIs when voice is unavailable.
   const external = await fetchExternalReading(period, sign.name, now);
   if (external) {
+    console.warn(
+      `Oracle: voice unavailable for ${period}/${sign.name}, served ${external.source}. ` +
+        `STARGRAM_GEMINI_KEY ${
+          Deno.env.get("STARGRAM_GEMINI_KEY") ? "is set" : "is NOT SET"
+        }.`,
+    );
     return {
       date: packet.dateKey,
       period,
@@ -133,27 +161,14 @@ export async function divineSign(
     };
   }
 
-  // 2. The Oracle speaks from the sky.
-  const journal = await readJournal(kv);
-  const spoken = await speakReading(packet, sign, [
-    ...journal,
-    ...(options.recent ?? []),
-    ...recentOpeners,
-  ]);
-  if (spoken) {
-    rememberOpener(spoken);
-  } else {
-    // The fallback is 64 sentence skeletons. Shipping it is not a neutral
-    // outcome and it used to be completely silent — a missing
-    // STARGRAM_GEMINI_KEY looked identical to a healthy oracle from outside.
-    console.error(
-      `Oracle: voice failed for ${period}/${sign.name}, serving the fallback composer. ` +
-        `STARGRAM_GEMINI_KEY ${
-          Deno.env.get("STARGRAM_GEMINI_KEY") ? "is set" : "is NOT SET"
-        }.`,
-    );
-  }
-  const horoscope = spoken ?? composeFallback(packet, sign);
+  // 3. Deterministic never-blank floor.
+  console.error(
+    `Oracle: voice and external sources failed for ${period}/${sign.name}, serving fallback composer. ` +
+      `STARGRAM_GEMINI_KEY ${
+        Deno.env.get("STARGRAM_GEMINI_KEY") ? "is set" : "is NOT SET"
+      }.`,
+  );
+  const horoscope = composeFallback(packet, sign);
 
   return {
     date: packet.dateKey,
@@ -161,7 +176,7 @@ export async function divineSign(
     sign: sign.name,
     horoscope,
     horoscope_data: horoscope,
-    source: spoken ? "oracle-voice" : "oracle-fallback",
+    source: "oracle-fallback",
     packet,
     generatedAt: new Date().toISOString(),
   };

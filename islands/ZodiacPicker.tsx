@@ -18,6 +18,7 @@ import { TypedWriter } from "../components/TypedWriter.tsx";
 import { copyReading, shareReadingPNG } from "../utils/exportReading.ts";
 import { openKofiModal } from "./KofiModal.tsx";
 import { openAboutModal } from "./AboutModal.tsx";
+import { getErisianSlackDecree } from "../utils/oracle/slack.ts";
 
 const PRIMARY_TERMINAL_COLOR = "#00FF41";
 const ACCENT_COLORS = [
@@ -278,9 +279,10 @@ function getFallbackLoadingLines(sign: string, period: Period) {
   ];
 }
 
-function cleanOmenText(text?: string, maxLen = 140): string {
+function cleanOmenText(text?: string, maxLen = 150): string {
   if (!text) return "";
   const clean = text.replace(/[\r\n]+/g, " ").replace(/\s+/g, " ").trim();
+  if (clean.length <= maxLen) return clean;
   const firstSentence = clean.split(/(?<=[.!?])\s+/)[0];
   if (
     firstSentence && firstSentence.length >= 25 &&
@@ -288,24 +290,7 @@ function cleanOmenText(text?: string, maxLen = 140): string {
   ) {
     return firstSentence;
   }
-  if (clean.length <= maxLen) return clean;
   return clean.slice(0, maxLen).replace(/[,;:\s]+$/, "") + "...";
-}
-
-const DISCORDIAN_SLACK_FORTUNES = [
-  "True order emerges when you stop wrestling with the chaos. Keep your Slack high.",
-  "Eris smiles on the unfettered mind: when plans scramble, look for the hidden punchline.",
-  "Praise 'Bob'! The universe is far weirder than anyone's spreadsheet. Take five.",
-  "Give yourself some Slack — the golden apple always rolls toward the unbothered.",
-  "Bureaucracy is just organized confusion; follow the golden thread of joyful mischief.",
-  "When the cosmic signal wobbles, don't panic — lean back and let the chaos cook.",
-  "A little holy discord shakes loose the answers that rigid discipline couldn't reach.",
-  "Stay slack, keep the pipe lit, and let the cosmic comedy unfold in your favor.",
-];
-
-function getDiscordianSlackDecree(yold = 3192, roll = 23): string {
-  const index = Math.abs((yold + roll) % DISCORDIAN_SLACK_FORTUNES.length);
-  return DISCORDIAN_SLACK_FORTUNES[index];
 }
 
 export default function ZodiacPicker() {
@@ -682,6 +667,49 @@ export default function ZodiacPicker() {
             .picker-grid {
               grid-template-columns: repeat(4, minmax(0, 1fr));
             }
+            .pinned-footer-support {
+              display: none;
+            }
+            .pinned-console-footer {
+              padding-top: 0.4rem;
+              padding-bottom: 0.4rem;
+            }
+          }
+
+          .hex-chromatic-title {
+            text-shadow:
+              -2px 0 0 rgba(0, 245, 255, 0.55),
+              2px 0 0 rgba(236, 72, 153, 0.58),
+              0 0 18px var(--stargram-accent-soft, rgba(168, 85, 247, 0.45));
+          }
+
+          .pinned-console-footer {
+            position: relative;
+            background:
+              linear-gradient(
+                180deg,
+                rgba(10, 8, 22, 0.94) 0%,
+                rgba(4, 4, 12, 0.98) 100%
+              );
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+          }
+
+          .pinned-console-footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 8%;
+            right: 8%;
+            height: 1px;
+            background: linear-gradient(
+              90deg,
+              transparent,
+              rgba(0, 245, 255, 0.42),
+              rgba(236, 72, 153, 0.45),
+              transparent
+            );
+            pointer-events: none;
           }
 
           .terminal-shell {
@@ -920,7 +948,7 @@ export default function ZodiacPicker() {
           } border-[3px] sm:border-4 rounded-[18px] sm:rounded-3xl shadow-[0_30px_80px_rgba(0,0,0,0.8)] terminal-shell ${cosmicGlitchClass} ${cosmicPhaseClass} ${cosmicElementClass} ${
             flickerTrigger.value > 0 ? "crt-flicker" : ""
           }`}
-          style={`background: rgba(2, 4, 12, 0.95); border-color: ${accentGlowColor}80; box-shadow: 0 0 30px ${accentGlowColor}24, 0 18px 60px rgba(0,0,0,0.68), inset 0 0 64px rgba(0,0,0,0.6); animation: cosmicFloat 12s ease-in-out infinite;`}
+          style={`background: radial-gradient(115% 75% at 16% 0%, rgba(168, 85, 247, 0.12) 0%, transparent 52%), radial-gradient(95% 65% at 88% 100%, rgba(236, 72, 153, 0.09) 0%, transparent 50%), rgba(4, 5, 14, 0.95); border-color: ${accentGlowColor}88; box-shadow: 0 0 0 1px rgba(0, 245, 255, 0.14), 0 0 34px ${accentGlowColor}2c, 0 0 68px rgba(168, 85, 247, 0.18), 0 18px 60px rgba(0,0,0,0.72), inset 0 1px 0 rgba(255, 254, 247, 0.1), inset 0 0 64px rgba(0,0,0,0.62); animation: cosmicFloat 12s ease-in-out infinite;`}
         >
           {/* Terminal title bar */}
           <div
@@ -936,7 +964,10 @@ export default function ZodiacPicker() {
                 title="Back to front page"
                 aria-label="Back to front page"
               >
-                <span class="w-3 h-3 rounded-full bg-[#ff5f56]" aria-hidden="true" />
+                <span
+                  class="w-3 h-3 rounded-full bg-[#ff5f56]"
+                  aria-hidden="true"
+                />
               </button>
               <button
                 type="button"
@@ -956,7 +987,10 @@ export default function ZodiacPicker() {
                   ? "Minimize to front page"
                   : "Surprise random sign"}
               >
-                <span class="w-3 h-3 rounded-full bg-[#ffbd2e]" aria-hidden="true" />
+                <span
+                  class="w-3 h-3 rounded-full bg-[#ffbd2e]"
+                  aria-hidden="true"
+                />
               </button>
               <button
                 type="button"
@@ -966,7 +1000,10 @@ export default function ZodiacPicker() {
                 title="Toggle fullscreen"
                 aria-label="Toggle fullscreen"
               >
-                <span class="w-3 h-3 rounded-full bg-[#27c93f]" aria-hidden="true" />
+                <span
+                  class="w-3 h-3 rounded-full bg-[#27c93f]"
+                  aria-hidden="true"
+                />
               </button>
             </div>
             <button
@@ -1013,8 +1050,8 @@ export default function ZodiacPicker() {
                   >
                     <div class="picker-crown shrink-0 mb-4 sm:mb-5">
                       <pre
-                        class="font-mono text-[5.5px] min-[390px]:text-[6px] sm:text-[10px] md:text-xs leading-[1.05] sm:leading-[1.1] whitespace-pre mb-2 overflow-hidden"
-                        style={`color: ${accentColor}; text-shadow: 0 0 14px ${accentColor}88;`}
+                        class="hex-chromatic-title font-mono text-[5.5px] min-[390px]:text-[6px] sm:text-[10px] md:text-xs leading-[1.05] sm:leading-[1.1] whitespace-pre mb-2 overflow-hidden"
+                        style={`color: ${accentColor};`}
                       >{PICKER_TITLE_ASCII}</pre>
                       <div class="w-full text-center">
                         <p
@@ -1419,7 +1456,7 @@ export default function ZodiacPicker() {
                                   class="font-mono text-[10px] uppercase tracking-[0.14em]"
                                   style={`color: ${accentGlowColor}99;`}
                                 >
-                                  daily oracle spread
+                                  {currentPeriod.value} omen spread
                                 </p>
                               </div>
 
@@ -1427,16 +1464,19 @@ export default function ZodiacPicker() {
                                 {/* Tarot Card */}
                                 <div
                                   class="rounded-xl p-3 border border-dashed flex flex-col justify-between"
-                                  style="background: rgba(139, 92, 246, 0.07); border-color: rgba(139, 92, 246, 0.4);"
+                                  style="background: rgba(139, 92, 246, 0.09); border-color: rgba(167, 139, 250, 0.42);"
                                 >
                                   <div>
                                     <p
                                       class="font-mono text-[9px] uppercase tracking-[0.2em]"
-                                      style="color: #b179ff;"
+                                      style="color: #c4b5fd;"
                                     >
-                                      🎴 Tarot Omen
+                                      ◆ Tarot Omen
                                     </p>
-                                    <p class="font-mono text-xs sm:text-[13px] font-bold mt-1 text-white">
+                                    <p
+                                      class="font-mono text-xs sm:text-[13px] font-bold mt-1"
+                                      style="color: #fffef7;"
+                                    >
                                       {oraclePacket.value.draw.tarot.name}
                                       {oraclePacket.value.draw.tarot.reversed &&
                                         (
@@ -1445,10 +1485,13 @@ export default function ZodiacPicker() {
                                           </span>
                                         )}
                                     </p>
-                                    <p class="font-mono text-[11px] leading-relaxed mt-2 text-white/80">
+                                    <p
+                                      class="font-mono text-[11px] leading-relaxed mt-2"
+                                      style="color: rgba(255, 254, 247, 0.84);"
+                                    >
                                       {cleanOmenText(
                                         oraclePacket.value.draw.tarot.meaning,
-                                        130,
+                                        150,
                                       )}
                                     </p>
                                   </div>
@@ -1457,16 +1500,20 @@ export default function ZodiacPicker() {
                                 {/* I Ching Hexagram */}
                                 <div
                                   class="rounded-xl p-3 border border-dashed flex flex-col justify-between"
-                                  style="background: rgba(0, 255, 157, 0.06); border-color: rgba(0, 255, 157, 0.35);"
+                                  style="background: rgba(0, 255, 157, 0.06); border-color: rgba(0, 255, 157, 0.36);"
                                 >
                                   <div>
                                     <p
                                       class="font-mono text-[9px] uppercase tracking-[0.2em]"
-                                      style="color: #00ff9d;"
+                                      style="color: #6ee7b7;"
                                     >
-                                      ☯️ I Ching Hexagram
+                                      ☰ I Ching · #{oraclePacket.value.draw
+                                        .hexagram.number}
                                     </p>
-                                    <p class="font-mono text-xs sm:text-[13px] font-bold mt-1 text-white flex items-center gap-1.5">
+                                    <p
+                                      class="font-mono text-xs sm:text-[13px] font-bold mt-1 flex items-center gap-1.5"
+                                      style="color: #fffef7;"
+                                    >
                                       <span class="text-base">
                                         {oraclePacket.value.draw.hexagram
                                           .symbol}
@@ -1475,11 +1522,14 @@ export default function ZodiacPicker() {
                                         {oraclePacket.value.draw.hexagram.name}
                                       </span>
                                     </p>
-                                    <p class="font-mono text-[11px] leading-relaxed mt-2 text-white/80">
+                                    <p
+                                      class="font-mono text-[11px] leading-relaxed mt-2"
+                                      style="color: rgba(255, 254, 247, 0.84);"
+                                    >
                                       {cleanOmenText(
                                         oraclePacket.value.draw.hexagram
                                           .judgment,
-                                        130,
+                                        150,
                                       )}
                                     </p>
                                   </div>
@@ -1493,11 +1543,14 @@ export default function ZodiacPicker() {
                                   <div>
                                     <p
                                       class="font-mono text-[9px] uppercase tracking-[0.2em]"
-                                      style="color: #ff9a3c;"
+                                      style="color: #fdba74;"
                                     >
-                                      ᚱ Nordic Rune
+                                      ᚱ Elder Rune
                                     </p>
-                                    <p class="font-mono text-xs sm:text-[13px] font-bold mt-1 text-white flex items-center gap-1.5">
+                                    <p
+                                      class="font-mono text-xs sm:text-[13px] font-bold mt-1 flex items-center gap-1.5"
+                                      style="color: #fffef7;"
+                                    >
                                       <span class="text-base text-[#ffdb8a]">
                                         {oraclePacket.value.draw.rune.symbol}
                                       </span>
@@ -1505,10 +1558,13 @@ export default function ZodiacPicker() {
                                         {oraclePacket.value.draw.rune.name}
                                       </span>
                                     </p>
-                                    <p class="font-mono text-[11px] leading-relaxed mt-2 text-white/80">
+                                    <p
+                                      class="font-mono text-[11px] leading-relaxed mt-2"
+                                      style="color: rgba(255, 254, 247, 0.84);"
+                                    >
                                       {cleanOmenText(
                                         oraclePacket.value.draw.rune.meaning,
-                                        130,
+                                        150,
                                       )}
                                     </p>
                                   </div>
@@ -1517,7 +1573,7 @@ export default function ZodiacPicker() {
                                 {/* Discordian & SubGenius Slack */}
                                 <div
                                   class="rounded-xl p-3 border border-dashed flex flex-col justify-between"
-                                  style="background: rgba(236, 72, 153, 0.07); border-color: rgba(236, 72, 153, 0.4);"
+                                  style="background: rgba(236, 72, 153, 0.08); border-color: rgba(244, 114, 182, 0.42);"
                                 >
                                   <div>
                                     <div class="flex items-center justify-between">
@@ -1525,7 +1581,7 @@ export default function ZodiacPicker() {
                                         class="font-mono text-[9px] uppercase tracking-[0.2em]"
                                         style="color: #f472b6;"
                                       >
-                                        🍏 Erisian Slack
+                                        ✦ Erisian Slack
                                       </p>
                                       {activeCosmicContext?.charm && (
                                         <pre
@@ -1536,7 +1592,10 @@ export default function ZodiacPicker() {
                                         </pre>
                                       )}
                                     </div>
-                                    <p class="font-mono text-xs sm:text-[13px] font-bold mt-1 text-white flex items-center justify-between">
+                                    <p
+                                      class="font-mono text-xs sm:text-[13px] font-bold mt-1 flex items-center justify-between"
+                                      style="color: #fffef7;"
+                                    >
                                       <span>
                                         {activeCosmicContext?.discordianDate
                                           ?.season ?? "Chaos"}{" "}
@@ -1551,12 +1610,19 @@ export default function ZodiacPicker() {
                                           ?.value ?? 23}
                                       </span>
                                     </p>
-                                    <p class="font-mono text-[11px] leading-relaxed mt-2 text-white/80">
-                                      {getDiscordianSlackDecree(
+                                    <p
+                                      class="font-mono text-[11px] leading-relaxed mt-2"
+                                      style="color: rgba(255, 254, 247, 0.84);"
+                                    >
+                                      {getErisianSlackDecree(
                                         activeCosmicContext?.discordianDate
                                           ?.yold ?? 3192,
                                         activeCosmicContext?.slackRoll?.value ??
                                           23,
+                                        currentPeriod.value,
+                                        selectedSign.value ?? "",
+                                        activeCosmicContext?.discordianDate
+                                          ?.dayOfSeason ?? 23,
                                       )}
                                     </p>
                                   </div>
@@ -1564,115 +1630,6 @@ export default function ZodiacPicker() {
                               </div>
                             </div>
                           )}
-                        </div>
-
-                        {
-                          /* Console footer — one organised control deck:
-                            segmented period dial, then a uniform action row,
-                            then the quiet support line. */
-                        }
-                        <div
-                          class="pt-5 sm:pt-6 border-t"
-                          style={`border-color: ${accentGlowColor}30;`}
-                        >
-                          {
-                            /* One column governs every row below, so the dial,
-                              the actions and the support line share the exact
-                              same left and right edges. They used to be three
-                              separately-centred blocks at three intrinsic
-                              widths, which read as a ragged stack of buttons. */
-                          }
-                          <div class="mx-auto w-full max-w-md space-y-3">
-                            {/* Period dial — equal thirds, full width */}
-                            <div
-                              class="grid grid-cols-3 rounded-2xl border-2 overflow-hidden"
-                              style={`border-color: ${accentGlowColor}50; background: rgba(0,0,0,0.55); box-shadow: 0 0 14px ${accentGlowColor}1c;`}
-                            >
-                              {(["daily", "weekly", "monthly"] as Period[])
-                                .map((period, idx) => (
-                                  <button
-                                    key={period}
-                                    type="button"
-                                    onClick={() => handlePeriodChange(period)}
-                                    onMouseEnter={() => sounds.hover()}
-                                    class="min-h-[46px] px-2 font-mono text-xs sm:text-sm uppercase tracking-[0.12em] transition-all"
-                                    style={`${
-                                      idx > 0
-                                        ? `border-left: 1px solid ${accentGlowColor}33;`
-                                        : ""
-                                    }${
-                                      currentPeriod.value === period
-                                        ? `background: ${accentColor}24; color: ${accentColor}; text-shadow: 0 0 8px ${accentColor}66; box-shadow: inset 0 0 16px ${accentColor}28; font-weight: 700;`
-                                        : `background: transparent; color: ${accentGlowColor}B3;`
-                                    }`}
-                                  >
-                                    {period}
-                                  </button>
-                                ))}
-                            </div>
-
-                            {/* Action row — one line, one voice */}
-                            <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-                              <button
-                                type="button"
-                                onClick={handleBackToPicker}
-                                onMouseEnter={() => sounds.hover()}
-                                class="min-h-[48px] px-2 border-2 rounded-2xl font-mono text-xs sm:text-sm uppercase tracking-[0.1em] transition-all hover:scale-[1.04] active:scale-95"
-                                style={`background: rgba(0,0,0,0.55); border-color: ${accentGlowColor}66; color: ${accentGlowColor}; box-shadow: 0 0 10px ${accentGlowColor}24;`}
-                              >
-                                ← BACK
-                              </button>
-                              <button
-                                type="button"
-                                onClick={handleCopyReading}
-                                onMouseEnter={() => sounds.hover()}
-                                class="min-h-[48px] px-2 border-2 rounded-2xl font-mono text-xs sm:text-sm uppercase tracking-[0.1em] transition-all hover:scale-[1.04] active:scale-95"
-                                style={copiedReading.value
-                                  ? `background: ${accentColor}26; border-color: ${accentColor}; color: ${accentColor}; box-shadow: 0 0 16px ${accentColor}55;`
-                                  : `background: rgba(0,0,0,0.55); border-color: ${accentGlowColor}66; color: ${accentGlowColor}; box-shadow: 0 0 10px ${accentGlowColor}24;`}
-                              >
-                                {copiedReading.value ? "COPIED!" : "COPY"}
-                              </button>
-                              <button
-                                type="button"
-                                onClick={handleShareReading}
-                                onMouseEnter={() => sounds.hover()}
-                                class="min-h-[48px] px-2 border-2 rounded-2xl font-mono text-xs sm:text-sm uppercase tracking-[0.1em] transition-all hover:scale-[1.04] active:scale-95"
-                                style={`background: rgba(0,0,0,0.55); border-color: ${accentGlowColor}66; color: ${accentGlowColor}; box-shadow: 0 0 10px ${accentGlowColor}24;`}
-                              >
-                                SAVE PNG
-                              </button>
-                            </div>
-
-                            {
-                              /* Support reads as a footer line, not a third
-                                row of buttons. Same bordered weight as the two
-                                rows above made it compete with the controls
-                                that actually do something. Still a 44px target. */
-                            }
-                            <div class="text-center">
-                              <button
-                                type="button"
-                                class="inline-flex min-h-[44px] items-center justify-center px-3 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors"
-                                style="color: rgba(255, 192, 203, 0.65);"
-                                onMouseEnter={(event) => {
-                                  sounds.hover();
-                                  (event.currentTarget as HTMLButtonElement)
-                                    .style.color = "rgba(255, 192, 203, 0.98)";
-                                }}
-                                onMouseLeave={(event) => {
-                                  (event.currentTarget as HTMLButtonElement)
-                                    .style.color = "rgba(255, 192, 203, 0.65)";
-                                }}
-                                onClick={() => {
-                                  sounds.click();
-                                  openKofiModal();
-                                }}
-                              >
-                                ☕ Support the creator
-                              </button>
-                            </div>
-                          </div>
                         </div>
                       </div>
                     )
@@ -1698,6 +1655,107 @@ export default function ZodiacPicker() {
                 </div>
               )}
           </div>
+
+          {
+            /* Pinned console footer — sits outside the scrolling content pane
+              so streaming/expanding horoscopes never push it down the shell. */
+          }
+          {isHoroscopeMode && (
+            <div
+              class="pinned-console-footer shrink-0 border-t px-4 sm:px-7 py-2.5 sm:py-3.5 terminal-content-wrapper"
+              style={`border-color: ${accentGlowColor}33;`}
+            >
+              <div class="mx-auto w-full max-w-md space-y-2 sm:space-y-2.5">
+                {/* Period dial — equal thirds, full width */}
+                <div
+                  class="grid grid-cols-3 rounded-2xl border-2 overflow-hidden"
+                  style={`border-color: ${accentGlowColor}55; background: rgba(0,0,0,0.58); box-shadow: 0 0 14px ${accentGlowColor}1c;`}
+                >
+                  {(["daily", "weekly", "monthly"] as Period[]).map(
+                    (period, idx) => (
+                      <button
+                        key={period}
+                        type="button"
+                        onClick={() => handlePeriodChange(period)}
+                        onMouseEnter={() => sounds.hover()}
+                        class="min-h-[44px] px-2 font-mono text-xs sm:text-sm uppercase tracking-[0.12em] transition-all cursor-pointer"
+                        style={`${
+                          idx > 0
+                            ? `border-left: 1px solid ${accentGlowColor}33;`
+                            : ""
+                        }${
+                          currentPeriod.value === period
+                            ? `background: ${accentColor}24; color: ${accentColor}; text-shadow: 0 0 8px ${accentColor}66; box-shadow: inset 0 0 16px ${accentColor}28; font-weight: 700;`
+                            : `background: transparent; color: ${accentGlowColor}B8;`
+                        }`}
+                      >
+                        {period}
+                      </button>
+                    ),
+                  )}
+                </div>
+
+                {/* Action row — one line, one voice */}
+                <div class="grid grid-cols-3 gap-2 sm:gap-2.5">
+                  <button
+                    type="button"
+                    onClick={handleBackToPicker}
+                    onMouseEnter={() => sounds.hover()}
+                    class="min-h-[44px] px-2 border-2 rounded-2xl font-mono text-xs sm:text-sm uppercase tracking-[0.1em] transition-all hover:scale-[1.03] active:scale-95 cursor-pointer"
+                    style={`background: rgba(0,0,0,0.58); border-color: ${accentGlowColor}66; color: ${accentGlowColor}; box-shadow: 0 0 10px ${accentGlowColor}24;`}
+                  >
+                    ← BACK
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isLoadingHoroscope.value || !showHoroscope.value}
+                    onClick={handleCopyReading}
+                    onMouseEnter={() => sounds.hover()}
+                    class="min-h-[44px] px-2 border-2 rounded-2xl font-mono text-xs sm:text-sm uppercase tracking-[0.1em] transition-all hover:scale-[1.03] active:scale-95 disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+                    style={copiedReading.value
+                      ? `background: ${accentColor}26; border-color: ${accentColor}; color: ${accentColor}; box-shadow: 0 0 16px ${accentColor}55;`
+                      : `background: rgba(0,0,0,0.58); border-color: ${accentGlowColor}66; color: ${accentGlowColor}; box-shadow: 0 0 10px ${accentGlowColor}24;`}
+                  >
+                    {copiedReading.value ? "COPIED!" : "COPY"}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isLoadingHoroscope.value || !showHoroscope.value}
+                    onClick={handleShareReading}
+                    onMouseEnter={() => sounds.hover()}
+                    class="min-h-[44px] px-2 border-2 rounded-2xl font-mono text-xs sm:text-sm uppercase tracking-[0.1em] transition-all hover:scale-[1.03] active:scale-95 disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+                    style={`background: rgba(0,0,0,0.58); border-color: ${accentGlowColor}66; color: ${accentGlowColor}; box-shadow: 0 0 10px ${accentGlowColor}24;`}
+                  >
+                    SAVE PNG
+                  </button>
+                </div>
+
+                {/* Quiet support line — keeps footer charm emoji */}
+                <div class="pinned-footer-support text-center -my-1">
+                  <button
+                    type="button"
+                    class="inline-flex min-h-[44px] items-center justify-center px-3 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors cursor-pointer"
+                    style="color: rgba(255, 192, 203, 0.72);"
+                    onMouseEnter={(event) => {
+                      sounds.hover();
+                      (event.currentTarget as HTMLButtonElement).style.color =
+                        "rgba(255, 192, 203, 0.98)";
+                    }}
+                    onMouseLeave={(event) => {
+                      (event.currentTarget as HTMLButtonElement).style.color =
+                        "rgba(255, 192, 203, 0.72)";
+                    }}
+                    onClick={() => {
+                      sounds.click();
+                      openKofiModal();
+                    }}
+                  >
+                    ☕ Support the creator
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

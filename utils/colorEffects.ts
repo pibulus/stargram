@@ -92,14 +92,14 @@ export function applyColorToArt(art: string): ColorizedArtSegments {
 
       if (isTitleLine) {
         const span =
-          `<span style="${baseStyle} font-weight: 900; letter-spacing: 0.04em; font-size: ${fontSize}; text-transform: uppercase; line-height: 1.05;">${
+          `<span style="${baseStyle} font-weight: 900; letter-spacing: 0.04em; font-size: ${fontSize}; text-transform: uppercase; line-height: 1.05; text-shadow: -1.5px 0 0 rgba(0, 245, 255, 0.42), 1.5px 0 0 rgba(236, 72, 153, 0.44), 0 0 14px rgba(255, 219, 138, 0.35);">${
             escapeHtml(line)
           }</span>`;
         headerLines.push(span);
         colorizedLines.push(span);
       } else {
         const span =
-          `<span style="${baseStyle} font-weight: 700; letter-spacing: 0; font-size: ${fontSize}; text-transform: none; line-height: 1.1;">${
+          `<span style="${baseStyle} font-weight: 700; letter-spacing: 0; font-size: ${fontSize}; text-transform: none; line-height: 1.1; text-shadow: -1px 0 0 rgba(0, 245, 255, 0.28), 1px 0 0 rgba(236, 72, 153, 0.3), 0 0 12px rgba(255, 219, 138, 0.25);">${
             escapeHtml(line)
           }</span>`;
         headerLines.push(span);

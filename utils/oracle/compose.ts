@@ -265,7 +265,7 @@ export function composeFallback(packet: Packet, sign: ZodiacSign): string {
   parts.push(
     `${ruler.body}, your ruling planet, moves through ${ruler.sign}` +
       (ruler.retrograde
-        ? " in retrograde — old themes circle back for another look."
+        ? " in retrograde - old themes circle back for another look."
         : "."),
   );
 
@@ -276,7 +276,7 @@ export function composeFallback(packet: Packet, sign: ZodiacSign): string {
     parts.push(
       `${visitor.body} is moving through your own sign right now${
         visitor.retrograde ? ", backwards" : ""
-      } — which puts the spotlight on ${
+      } - which puts the spotlight on ${
         PLANET_DOMAIN[visitor.body] ?? "something of yours"
       }.`,
     );
@@ -304,14 +304,14 @@ export function composeFallback(packet: Packet, sign: ZodiacSign): string {
     parts.push(
       `${top.a} ${ASPECT_VERB[top.type]} ${
         isCusp ? "your sign" : top.b
-      } right now and ${motion}, ${lands} — ${pickBy(seed >>> 5, tails)}.`,
+      } right now and ${motion}, ${lands} - ${pickBy(seed >>> 5, tails)}.`,
     );
   }
 
   if (packet.moonVoid) {
     parts.push(
-      "The moon is void of course for the rest of the day — the old advice is " +
-        "not to start anything, which is really just permission to let today be small.",
+      "The moon is void of course for the rest of the day - the old advice is " +
+        "not to start anything new, which is really just permission to let today stay weird and unscheduled.",
     );
   }
 
@@ -324,13 +324,13 @@ export function composeFallback(packet: Packet, sign: ZodiacSign): string {
   );
 
   const closers = [
-    "No need to force anything — noticing it is most of the work.",
+    "No need to overthink it - the signal is already on the table.",
     "Small moves count double under this sky.",
-    "Give it a little room; it tends to sort itself sooner than you'd think.",
+    "Give it a little room; the snag loosens faster than expected.",
     `For what it's worth: ${lowerFirst(sign.motto)}`,
     "You already know which part of this is the real part.",
-    "Nothing here needs deciding today.",
-    "Take the easier of the two options; it is not a cop-out this time.",
+    "Leave the big verdict on the shelf until tomorrow.",
+    "Take the weirder of the two exits; it is not a detour this time.",
     `${cap(sign.keywords[0])} is not a flaw here, it is the method.`,
   ];
   parts.push(pickBy(seed >>> 3, closers));

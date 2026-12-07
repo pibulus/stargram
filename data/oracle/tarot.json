@@ -2,469 +2,469 @@
   {
     "name": "The Magician",
     "arcana": "major",
-    "meaning": "Skill, diplomacy, address, subtlety; sickness, pain, loss, disaster, snares of enemies; self-confidence, will; the Querent, if male.",
-    "reversed": "Physician, Magus, mental disease, disgrace, disquiet."
+    "meaning": "Every tool needed is already on the bench; stop rehearsing and pull the lever.",
+    "reversed": "Smoke without fire. Check whether the trick is fooling the audience or the caster."
   },
   {
     "name": "The High Priestess",
     "arcana": "major",
-    "meaning": "Secrets, mystery, the future as yet unrevealed; the woman who interests the Querent, if male; the Querent herself, if female; silence, tenacity; mystery, wisdom, science.",
-    "reversed": "Passion, moral or physical ardour, conceit, surface knowledge."
+    "meaning": "The real signal sits behind the curtain. Keep one secret unspent for now.",
+    "reversed": "Noise drowning out a clear gut pull. Stop explaining what is not ripe yet."
   },
   {
     "name": "The Empress",
     "arcana": "major",
-    "meaning": "Fruitfulness, action, initiative, length of days; the unknown, clandestine; also difficulty, doubt, ignorance.",
-    "reversed": "Light, truth, the unravelling of involved matters, public rejoicings; according to another reading, vacillation."
+    "meaning": "Rich soil and overflowing shelves; feed what feels alive and let it sprawl.",
+    "reversed": "Creative stall from over-pruning. Give the messy draft room to breathe."
   },
   {
     "name": "The Emperor",
     "arcana": "major",
-    "meaning": "Stability, power, protection, realization; a great person; aid, reason, conviction; also authority and will.",
-    "reversed": "Benevolence, compassion, credit; also confusion to enemies, obstruction, immaturity."
+    "meaning": "Draw one clean perimeter and hold it; solid structure beats loud urgency.",
+    "reversed": "Stubborn grip on a rule that stopped working two seasons ago."
   },
   {
     "name": "The Hierophant",
     "arcana": "major",
-    "meaning": "Marriage, alliance, captivity, servitude; by another account, mercy and goodness; inspiration; the man to whom the Querent has recourse.",
-    "reversed": "Society, good understanding, concord, overkindness, weakness."
+    "meaning": "An old playbook still hides one true trick worth stealing and remixing.",
+    "reversed": "Time to ignore the manual and wire the circuit straight to the wall."
   },
   {
     "name": "The Lovers",
     "arcana": "major",
-    "meaning": "Attraction, love, beauty, trials overcome.",
-    "reversed": "Failure, foolish designs. Another account speaks of marriage frustrated and contrarieties of all kinds."
+    "meaning": "Magnetic pull meets a real fork in the road; pick the side that actually sparks.",
+    "reversed": "Split loyalties draining battery. Half-yeses cost twice as much as clean noes."
   },
   {
     "name": "The Chariot",
     "arcana": "major",
-    "meaning": "Succour, providence also war, triumph, presumption, vengeance, trouble.",
-    "reversed": "Riot, quarrel, dispute, litigation, defeat."
+    "meaning": "Two wild horses, one pair of reins; steer the contradiction instead of taming it.",
+    "reversed": "Spinning tires in wet gravel. Ease off the throttle before steering again."
   },
   {
     "name": "Fortitude",
     "arcana": "major",
-    "meaning": "Power, energy, action, courage, magnanimity; also complete success and honours.",
-    "reversed": "Despotism, abuse if power, weakness, discord, sometimes even disgrace."
+    "meaning": "Quiet nerve wins the room without raising a single decibel.",
+    "reversed": "Running on fumes and pride. Drop the heavy armor for one afternoon."
   },
   {
     "name": "The Hermit",
     "arcana": "major",
-    "meaning": "Prudence, circumspection; also and especially treason, dissimulation, roguery, corruption.",
-    "reversed": "Concealment, disguise, policy, fear, unreasoned caution."
+    "meaning": "Step out of the chatter with a pocket lantern; the right answer prefers dim light.",
+    "reversed": "Hiding in the bunker past the point of insight. Crack a window."
   },
   {
     "name": "Wheel Of Fortune",
     "arcana": "major",
-    "meaning": "Destiny, fortune, success, elevation, luck, felicity.",
-    "reversed": "Increase, abundance, superfluity."
+    "meaning": "The ratchet clicks and the odds flip mid-turn; ride the fresh angle.",
+    "reversed": "A stubborn loop repeating until one tiny habit changes at the hinge."
   },
   {
     "name": "Justice",
     "arcana": "major",
-    "meaning": "Equity, rightness, probity, executive; triumph of the deserving side in law.",
-    "reversed": "Law in all its departments, legal complications, bigotry, bias, excessive severity."
+    "meaning": "Clean scales and sharp math; the unvarnished fact settles the whole debate.",
+    "reversed": "A lopsided bargain hiding behind polite words. Read the fine print twice."
   },
   {
     "name": "The Hanged Man",
     "arcana": "major",
-    "meaning": "Wisdom, circumspection, discernment, trials, sacrifice, intuition, divination, prophecy.",
-    "reversed": "Selfishness, the crowd, body politic."
+    "meaning": "Flip the map upside down; the dead end looks completely different from the ceiling.",
+    "reversed": "Stalling on purpose when the knot already untied itself."
   },
   {
     "name": "Death",
     "arcana": "major",
-    "meaning": "End, mortality, destruction, corruption also, for a man, the loss of a benefactor for a woman, many contrarieties; for a maid, failure of marriage projects.",
-    "reversed": "Inertia, sleep, lethargy, petrifaction, somnambulism; hope destroyed."
+    "meaning": "Clean shed of an outgrown skin; stop paying rent on yesterday's furniture.",
+    "reversed": "Clinging to a ghost that already packed its bags."
   },
   {
     "name": "Temperance",
     "arcana": "major",
-    "meaning": "Economy, moderation, frugality, management, accommodation.",
-    "reversed": "Things connected with churches, religions, sects, the priesthood, sometimes even the priest who will marry the Querent; also disunion, unfortunate combinations, competing interests."
+    "meaning": "Two odd ingredients poured slow turn into the exact weird tonic needed.",
+    "reversed": "Too much hot sauce, not enough broth. Dial back the extremes."
   },
   {
     "name": "The Devil",
     "arcana": "major",
-    "meaning": "Ravage, violence, vehemence, extraordinary efforts, force, fatality; that which is predestined but is not for this reason evil.",
-    "reversed": "Evil fatality, weakness, pettiness, blindness."
+    "meaning": "Name the golden chain out loud; the clasp is looser than it pretends.",
+    "reversed": "Slipping out of an old compulsion mid-sentence. Keep walking past the bait."
   },
   {
     "name": "The Tower",
     "arcana": "major",
-    "meaning": "Misery, distress, indigence, adversity, calamity, disgrace, deception, ruin. It is a card in particular of unforeseen catastrophe.",
-    "reversed": "According to one account, the same in a lesser degree also oppression, imprisonment, tyranny."
+    "meaning": "A lightning bolt clears a crooked roof fast; the rubble leaves a killer view.",
+    "reversed": "Postponing an overdue shake-up only makes the drywall creak louder."
   },
   {
     "name": "The Star",
     "arcana": "major",
-    "meaning": "Loss, theft, privation, abandonment; another reading says-hope and bright prospects,",
-    "reversed": "Arrogance, haughtiness, impotence."
+    "meaning": "Cool night air and an unbroken compass bearing after a noisy stretch.",
+    "reversed": "Doubting the lighthouse just because the harbor is foggy."
   },
   {
     "name": "The Moon",
     "arcana": "major",
-    "meaning": "Hidden enemies, danger, calumny, darkness, terror, deception, occult forces, error.",
-    "reversed": "Instability, inconstancy, silence, lesser degrees of deception and error."
+    "meaning": "Long shadows and strange tides; follow the hunch, verify the silhouette.",
+    "reversed": "Fog lifting off a weird rumor. The monster was just a coat on a chair."
   },
   {
     "name": "The Sun",
     "arcana": "major",
-    "meaning": "Material happiness, fortunate marriage, contentment.",
-    "reversed": "Material happiness and contentment, but in a lesser sense; diminished, clouded, or delayed."
+    "meaning": "Full wattage, zero subtext; step into the spotlight without apologizing.",
+    "reversed": "Bright streak dimmed only by overthinking the applause."
   },
   {
     "name": "The Last Judgment",
     "arcana": "major",
-    "meaning": "Change of position, renewal, outcome. Another account specifies total loss though lawsuit.",
-    "reversed": "Weakness, pusillanimity, simplicity; also deliberation, decision, sentence."
+    "meaning": "A loud wake-up bell calls an unfinished chapter back to the microphone.",
+    "reversed": "Second-guessing a clear verdict that already rang across the room."
   },
   {
     "name": "The Fool",
     "arcana": "major",
-    "meaning": "Folly, mania, extravagance, intoxication, delirium, frenzy, bewrayment.",
-    "reversed": "Negligence, absence, distribution, carelessness, apathy, nullity, vanity."
+    "meaning": "Zero luggage and a live ledge; leap before the spreadsheet talks it down.",
+    "reversed": "Reckless sprint with untied laces. Glance down once before jumping."
   },
   {
     "name": "The World",
     "arcana": "major",
-    "meaning": "Assured success, recompense, voyage, route, emigration, flight, change of place.",
-    "reversed": "Inertia, fixity, stagnation, permanence."
+    "meaning": "The loop closes clean with every piece clicking home; mark the finish line.",
+    "reversed": "Ninety-five percent done and dodging the final bolt. Seal it."
   },
   {
     "name": "Page of Wands",
     "arcana": "minor",
-    "meaning": "Dark young man, faithful, a lover, an envoy, a postman. Beside a man, he will bear favourable testimony concerning him. A dangerous rival, if followed by the Page of Cups. Has the chief qualities of his suit. He may signify family intelligence.",
-    "reversed": "Anecdotes, announcements, evil news. Also indecision and the instability which accompanies it."
+    "meaning": "A stray spark lands in dry tinder; chase the reckless side idea for an hour.",
+    "reversed": "All matches, no firewood. Pick one wild hunch and actually light it."
   },
   {
     "name": "Knight of Wands",
     "arcana": "minor",
-    "meaning": "Departure, absence, flight, emigration. A dark young man, friendly. Change of residence.",
-    "reversed": "Rupture, division, interruption, discord."
+    "meaning": "Full-throttle momentum and zero patience for lukewarm rooms.",
+    "reversed": "Jumping the gun before checking whether the bridge is down."
   },
   {
     "name": "Queen of Wands",
     "arcana": "minor",
-    "meaning": "A dark woman, countrywoman, friendly, chaste, loving, honourable. If the card beside her signifies a man, she is well disposed towards him; if a woman, she is interested in the Querent. Also, love of money, or a certain success in business.",
-    "reversed": "Good, economical, obliging, serviceable. Signifies also--but in certain positions and in the neighbourhood of other cards tending in such directions--opposition, jealousy, even deceit and infidelity."
+    "meaning": "Magnetic heat and effortless command; the room tilts wherever attention goes.",
+    "reversed": "Dimming the amp to keep a dull crowd comfortable."
   },
   {
     "name": "King of Wands",
     "arcana": "minor",
-    "meaning": "Dark man, friendly, countryman, generally married, honest and conscientious. The card always signifies honesty, and may mean news concerning an unexpected heritage to fall in before very long.",
-    "reversed": "Good, but severe; austere, yet tolerant."
+    "meaning": "Bold blueprint backed by real nerve; set the tempo and let others catch up.",
+    "reversed": "Volume mistaken for vision. Save the fireworks for a worthy target."
   },
   {
     "name": "Ace of Wands",
     "arcana": "minor",
-    "meaning": "Creation, invention, enterprise, the powers which result in these; principle, beginning, source; birth, family, origin, and in a sense the virility which is behind them; the starting point of enterprises; according to another account, money, fortune, inheritance.",
-    "reversed": "Fall, decadence, ruin, perdition, to perish also a certain clouded joy."
+    "meaning": "Fresh flint strike out of nowhere; grab the impulse while it is still hot.",
+    "reversed": "A good idea idling at the curb waiting for one bold first step."
   },
   {
     "name": "Two of Wands",
     "arcana": "minor",
-    "meaning": "Between the alternative readings there is no marriage possible; on the one hand, riches, fortune, magnificence; on the other, physical suffering, disease, chagrin, sadness, mortification. The design gives one suggestion; here is a lord overlooking his dominion and alternately contemplating a globe; it looks like the malady, the mortification, the sadness of Alexander amidst the grandeur of this world's wealth.",
-    "reversed": "Surprise, wonder, enchantment, emotion, trouble, fear."
+    "meaning": "Holding the whole map in one hand; stop window-shopping the horizon and pick a coast.",
+    "reversed": "Playing it safe on the balcony while the ferry leaves without a passenger."
   },
   {
     "name": "Three of Wands",
     "arcana": "minor",
-    "meaning": "He symbolizes established strength, enterprise, effort, trade, commerce, discovery; those are his ships, bearing his merchandise, which are sailing over the sea. The card also signifies able co-operation in business, as if the successful merchant prince were looking from his side towards yours with a view to help you.",
-    "reversed": "The end of troubles, suspension or cessation of adversity, toil and disappointment."
+    "meaning": "Early bets are already cruising back toward the pier; widen the net.",
+    "reversed": "A delayed shipment tests patience, not the route itself."
   },
   {
     "name": "Four of Wands",
     "arcana": "minor",
-    "meaning": "They are for once almost on the surface--country life, haven of refuge, a species of domestic harvest-home, repose, concord, harmony, prosperity, peace, and the perfected work of these.",
-    "reversed": "The meaning remains unaltered; it is prosperity, increase, felicity, beauty, embellishment."
+    "meaning": "String the porch lights and toast the milestone before rushing the next climb.",
+    "reversed": "Skipping the celebration turns every win into another chore."
   },
   {
     "name": "Five of Wands",
     "arcana": "minor",
-    "meaning": "Imitation, as, for example, sham fight, but also the strenuous competition and struggle of the search after riches and fortune. In this sense it connects with the battle of life. Hence some attributions say that it is a card of gold, gain, opulence.",
-    "reversed": "Litigation, disputes, trickery, contradiction."
+    "meaning": "Healthy static and noisy sparring; let the clash sharpen the best angle.",
+    "reversed": "Petty crossfire burning fuel on an argument nobody cares to win."
   },
   {
     "name": "Six of Wands",
     "arcana": "minor",
-    "meaning": "The card has been so designed that it can cover several significations; on the surface, it is a victor triumphing, but it is also great news, such as might be carried in state by the King's courier; it is expectation crowned with its own desire, the crown of hope, and so forth.",
-    "reversed": "Apprehension, fear, as of a victorious enemy at the gate; treachery, disloyalty, as of gates being opened to the enemy; also indefinite delay."
+    "meaning": "Clean public win; take the nod graciously without shrinking it down.",
+    "reversed": "Chasing outside validation when the work already speaks loud enough."
   },
   {
     "name": "Seven of Wands",
     "arcana": "minor",
-    "meaning": "It is a card of valour, for, on the surface, six are attacking one, who has, however, the vantage position. On the intellectual plane, it signifies discussion, wordy strife; in business--negotiations, war of trade, barter, competition. It is further a card of success, for the combatant is on the top and his enemies may be unable to reach him.",
-    "reversed": "Perplexity, embarrassments, anxiety. It is also a caution against indecision."
+    "meaning": "High ground belongs to whoever refuses to flinch first. Hold the line.",
+    "reversed": "Defending a hill that is not even worth the climb anymore."
   },
   {
     "name": "Eight of Wands",
     "arcana": "minor",
-    "meaning": "Activity in undertakings, the path of such activity, swiftness, as that of an express messenger; great haste, great hope, speed towards an end which promises assured felicity; generally, that which is on the move; also the arrows of love.",
-    "reversed": "Arrows of jealousy, internal dispute, stingings of conscience, quarrels; and domestic disputes for persons who are married."
+    "meaning": "Everything accelerates at once; clear the runway and answer fast.",
+    "reversed": "Crossed wires and scrambled timing; double-check before hitting send."
   },
   {
     "name": "Nine of Wands",
     "arcana": "minor",
-    "meaning": "The card signifies strength in opposition. If attacked, the person will meet an onslaught boldly; and his build shews, that he may prove a formidable antagonist. With this main significance there are all its possible adjuncts--delay, suspension, adjournment.",
-    "reversed": "Obstacles, adversity, calamity."
+    "meaning": "Bruised knuckles, last lap; one steady breath gets the whole thing over the fence.",
+    "reversed": "Guarding against an old ambush that already moved out of town."
   },
   {
     "name": "Ten of Wands",
     "arcana": "minor",
-    "meaning": "A card of many significances, and some of the readings cannot be harmonized. I set aside that which connects it with honour and good faith. The chief meaning is oppression simply, but it is also fortune, gain, any kind of success, and then it is the oppression of these things. It is also a card of false-seeming, disguise, perfidy. The place which the figure is approaching may suffer from the rods that he carries. Success is stultified if the Nine of Swords follows, and if it is a question of a lawsuit, there will be certain loss.",
-    "reversed": "Contrarieties, difficulties, intrigues, and their analogies."
+    "meaning": "Carrying twelve bundles when three actually belong to this trip. Drop the spares.",
+    "reversed": "Finally setting down somebody else's luggage at the curb."
   },
   {
     "name": "Page of Cups",
     "arcana": "minor",
-    "meaning": "Fair young man, one impelled to render service and with whom the Querent will be connected; a studious youth; news, message; application, reflection, meditation; also these things directed to business.",
-    "reversed": "Taste, inclination, attachment, seduction, deception, artifice."
+    "meaning": "An unexpected fish pokes out of the teacup; stay curious about the weird omen.",
+    "reversed": "Brushing off a tender hunch just to look cooler than the moment."
   },
   {
     "name": "Knight of Cups",
     "arcana": "minor",
-    "meaning": "Arrival, approach--sometimes that of a messenger; advances, proposition, demeanour, invitation, incitement.",
-    "reversed": "Trickery, artifice, subtlety, swindling, duplicity, fraud."
+    "meaning": "A romantic detour or bold invitation arrives right on cue; follow the charm.",
+    "reversed": "Pretty promises floating three feet above reality. Check the footing."
   },
   {
     "name": "Queen of Cups",
     "arcana": "minor",
-    "meaning": "Good, fair woman; honest, devoted woman, who will do service to the Querent; loving intelligence, and hence the gift of vision; success, happiness, pleasure; also wisdom, virtue; a perfect spouse and a good mother.",
-    "reversed": "The accounts vary; good woman; otherwise, distinguished woman but one not to be trusted; perverse woman; vice, dishonour, depravity."
+    "meaning": "Radar tuned razor-sharp; read the room's quiet weather without absorbing it.",
+    "reversed": "Soaking up everybody else's static until the battery blinks red."
   },
   {
     "name": "King of Cups",
     "arcana": "minor",
-    "meaning": "Fair man, man of business, law, or divinity; responsible, disposed to oblige the Querent; also equity, art and science, including those who profess science, law and art; creative intelligence.",
-    "reversed": "Dishonest, double-dealing man; roguery, exaction, injustice, vice, scandal, pillage, considerable loss."
+    "meaning": "Steady keel in choppy swell; calm presence steers the whole table.",
+    "reversed": "Bottling a tide behind a polite smile until the glass hums."
   },
   {
     "name": "Ace of Cups",
     "arcana": "minor",
-    "meaning": "House of the true heart, joy, content, abode, nourishment, abundance, fertility; Holy Table, felicity hereof.",
-    "reversed": "House of the false heart, mutation, instability, revolution."
+    "meaning": "A fresh wellspring cracks open; say yes to the thing that makes the chest warm.",
+    "reversed": "Keeping the lid bolted shut out of habit when the drought is over."
   },
   {
     "name": "Two of Cups",
     "arcana": "minor",
-    "meaning": "Love, passion, friendship, affinity, union, concord, sympathy, the interrelation of the sexes, and--as a suggestion apart from all offices of divination--that desire which is not in Nature, but by which Nature is sanctified.",
-    "reversed": "Lust, cupidity, jealousy, wish, desire, but the card may also give, says W., \"that desire which is not in nature, but by which nature is sanctified.\""
+    "meaning": "Rare two-way click; an alliance or spark meets right in the middle.",
+    "reversed": "Slight frequency mismatch; say the plain thing before guessing wrong."
   },
   {
     "name": "Three of Cups",
     "arcana": "minor",
-    "meaning": "The conclusion of any matter in plenty, perfection and merriment; happy issue, victory, fulfilment, solace, healing,",
-    "reversed": "Expedition, dispatch, achievement, end. It signifies also the side of excess in physical enjoyment, and the pleasures of the senses."
+    "meaning": "Good company, clinking glasses, zero agenda; let the crew recharge the circuit.",
+    "reversed": "Too many cooks in the group chat; trade the crowd for one real talk."
   },
   {
     "name": "Four of Cups",
     "arcana": "minor",
-    "meaning": "Weariness, disgust, aversion, imaginary vexations, as if the wine of this world had caused satiety only; another wine, as if a fairy gift, is now offered the wastrel, but he sees no consolation therein. This is also a card of blended pleasure.",
-    "reversed": "Novelty, presage, new instruction, new relations."
+    "meaning": "Staring at three dull options while a fourth odd cup hovers right in peripheral vision.",
+    "reversed": "Boredom finally cracking open into a sharp new appetite."
   },
   {
     "name": "Five of Cups",
     "arcana": "minor",
-    "meaning": "A dark, cloaked figure, looking sideways at three prone cups two others stand upright behind him; a bridge is in the background, leading to a small keep or holding. Divanatory Meanings: It is a card of loss, but something remains over; three have been taken, but two are left; it is a card of inheritance, patrimony, transmission, but not corresponding to expectations; with some interpreters it is a card of marriage, but not without bitterness or frustration.",
-    "reversed": "News, alliances, affinity, consanguinity, ancestry, return, false projects."
+    "meaning": "Three spilled glasses look dramatic, yet two full ones still stand behind the shoulder.",
+    "reversed": "Turning back toward what survived instead of auditing what leaked."
   },
   {
     "name": "Six of Cups",
     "arcana": "minor",
-    "meaning": "A card of the past and of memories, looking back, as--for example--on childhood; happiness, enjoyment, but coming rather from the past; things that have vanished. Another reading reverses this, giving new relations, new knowledge, new environment, and then the children are disporting in an unfamiliar precinct.",
-    "reversed": "The future, renewal, that which will come to pass presently."
+    "meaning": "An old song or forgotten haunt hands back a clue that still fits today's lock.",
+    "reversed": "Nostalgia is a great jukebox and a terrible landlord."
   },
   {
     "name": "Seven of Cups",
     "arcana": "minor",
-    "meaning": "Fairy favours, images of reflection, sentiment, imagination, things seen in the glass of contemplation; some attainment in these degrees, but nothing permanent or substantial is suggested.",
-    "reversed": "Desire, will, determination, project."
+    "meaning": "Seven glowing doors, six decoys; pick the one with actual hinges.",
+    "reversed": "The mirage clears and leaves one blunt, doable choice on the table."
   },
   {
     "name": "Eight of Cups",
     "arcana": "minor",
-    "meaning": "The card speaks for itself on the surface, but other readings are entirely antithetical--giving joy, mildness, timidity, honour, modesty. In practice, it is usually found that the card shews the decline of a matter, or that a matter which has been thought to be important is really of slight consequence--either for good or evil.",
-    "reversed": "Great joy, happiness, feasting."
+    "meaning": "Walk away from the half-full party before midnight; the real ridge is up the trail.",
+    "reversed": "Hovering by the coat rack even after the music stopped."
   },
   {
     "name": "Nine of Cups",
     "arcana": "minor",
-    "meaning": "Concord, contentment, physical bien-être; also victory, success, advantage; satisfaction for the Querent or person for whom the consultation is made.",
-    "reversed": "Truth, loyalty, liberty; but the readings vary and include mistakes, imperfections, etc."
+    "meaning": "Velvet booth, exact pour; savor a clean private satisfaction.",
+    "reversed": "Checking off the wish list and noticing a sneakier hunger underneath."
   },
   {
     "name": "Ten of Cups",
     "arcana": "minor",
-    "meaning": "Contentment, repose of the entire heart; the perfection of that state; also perfection of human love and friendship; if with several picture-cards, a person who is taking charge of the Querent's interests; also the town, village or country inhabited by the Querent.",
-    "reversed": "Repose of the false heart, indignation, violence."
+    "meaning": "Rare alignment under one roof; bank this warm snapshot while it glows.",
+    "reversed": "Polishing the postcard while ignoring the squeaky screen door."
   },
   {
     "name": "Page of Pentacles",
     "arcana": "minor",
-    "meaning": "Application, study, scholarship, reflection another reading says news, messages and the bringer thereof; also rule, management.",
-    "reversed": "Prodigality, dissipation, liberality, luxury; unfavourable news."
+    "meaning": "A small concrete craft or lucky coin rewards patient tinkering.",
+    "reversed": "Endlessly researching the gear instead of making the first cut."
   },
   {
     "name": "Knight of Pentacles",
     "arcana": "minor",
-    "meaning": "Utility, serviceableness, interest, responsibility, rectitude-all on the normal and external plane.",
-    "reversed": "inertia, idleness, repose of that kind, stagnation; also placidity, discouragement, carelessness."
+    "meaning": "Unflashy grit outruns every sprinter on the track today.",
+    "reversed": "A steady groove quietly calcifying into a rut. Swap one lane."
   },
   {
     "name": "Queen of Pentacles",
     "arcana": "minor",
-    "meaning": "Opulence, generosity, magnificence, security, liberty.",
-    "reversed": "Evil, suspicion, suspense, fear, mistrust."
+    "meaning": "Practical magic: warm tea, sharp numbers, and a room that actually works.",
+    "reversed": "Fixing everyone else's roof while the porch light flickers at home."
   },
   {
     "name": "King of Pentacles",
     "arcana": "minor",
-    "meaning": "Valour, realizing intelligence, business and normal intellectual aptitude, sometimes mathematical gifts and attainments of this kind; success in these paths.",
-    "reversed": "Vice, weakness, ugliness, perversity, corruption, peril."
+    "meaning": "Built to last and paid in full; turn a loose idea into durable furniture.",
+    "reversed": "Guarding the vault so tightly the joy gets locked outside."
   },
   {
     "name": "Ace of Pentacles",
     "arcana": "minor",
-    "meaning": "Perfect contentment, felicity, ecstasy; also speedy intelligence; gold.",
-    "reversed": "The evil side of wealth, bad intelligence; also great riches. In any case it shews prosperity, comfortable material conditions, but whether these are of advantage to the possessor will depend on whether the card is reversed or not."
+    "meaning": "Real-world seed money, a crisp offer, or a tangible foothold drops right in the palm.",
+    "reversed": "A solid opening sits unsigned while perfectionism stalls the pen."
   },
   {
     "name": "Two of Pentacles",
     "arcana": "minor",
-    "meaning": "On the one hand it is represented as a card of gaiety, recreation and its connexions, which is the subject of the design; but it is read also as news and messages in writing, as obstacles, agitation, trouble, embroilment.",
-    "reversed": "Enforced gaiety, simulated enjoyment, literal sense, handwriting, composition, letters of exchange."
+    "meaning": "Two plates spinning over choppy surf; stay light on the heels and laugh at the wobble.",
+    "reversed": "Drop the third decorative ball before the important two hit the floor."
   },
   {
     "name": "Three of Pentacles",
     "arcana": "minor",
-    "meaning": "Métier, trade, skilled labour; usually, however, regarded as a card of nobility, aristocracy, renown, glory.",
-    "reversed": "Mediocrity, in work and otherwise, puerility, pettiness, weakness."
+    "meaning": "Sharp minds trading tools turn a solo sketch into real architecture.",
+    "reversed": "Too many opinions on the scaffolding; clarify who holds the hammer."
   },
   {
     "name": "Four of Pentacles",
     "arcana": "minor",
-    "meaning": "The surety of possessions, cleaving to that which one has, gift, legacy, inheritance.",
-    "reversed": "Suspense, delay, opposition."
+    "meaning": "Smart conservation keeps the stash safe, so long as the knuckles do not turn white.",
+    "reversed": "Loosening the grip lets fresh air back into the vault."
   },
   {
     "name": "Five of Pentacles",
     "arcana": "minor",
-    "meaning": "The card foretells material trouble above all, whether in the form illustrated--that is, destitution--or otherwise. For some cartomancists, it is a card of love and lovers-wife, husband, friend, mistress; also concordance, affinities. These alternatives cannot be harmonized.",
-    "reversed": "Disorder, chaos, ruin, discord, profligacy."
+    "meaning": "Cold pavement outside, lit window two paces right; knock instead of freezing on principle.",
+    "reversed": "The lean stretch turns a corner; warmth returns from an unexpected doorway."
   },
   {
     "name": "Six of Pentacles",
     "arcana": "minor",
-    "meaning": "Presents, gifts, gratification another account says attention, vigilance now is the accepted time, present prosperity, etc.",
-    "reversed": "Desire, cupidity, envy, jealousy, illusion."
+    "meaning": "Generosity circulates cleanly when nobody keeps a sneaky ledger.",
+    "reversed": "Watch for favors with invisible strings tied to the handle."
   },
   {
     "name": "Seven of Pentacles",
     "arcana": "minor",
-    "meaning": "These are exceedingly contradictory; in the main, it is a card of money, business, barter; but one reading gives altercation, quarrels--and another innocence, ingenuity, purgation.",
-    "reversed": "Cause for anxiety regarding money which it may be proposed to lend."
+    "meaning": "Check the vine without yanking the roots; slow work is already fruiting.",
+    "reversed": "Watering a plastic plant out of sunk-cost loyalty. Replant."
   },
   {
     "name": "Eight of Pentacles",
     "arcana": "minor",
-    "meaning": "Work, employment, commission, craftsmanship, skill in craft and business, perhaps in the preparatory stage.",
-    "reversed": "Voided ambition, vanity, cupidity, exaction, usury. It may also signify the possession of skill, in the sense of the ingenious mind turned to cunning and intrigue."
+    "meaning": "Head down, chisel sharp; quiet repetition unlocks the next mastery tier.",
+    "reversed": "Grinding on tiny details to dodge the big scary step."
   },
   {
     "name": "Nine of Pentacles",
     "arcana": "minor",
-    "meaning": "Prudence, safety, success, accomplishment, certitude, discernment.",
-    "reversed": "Roguery, deception, voided project, bad faith."
+    "meaning": "Self-made peace and ripe figs; enjoy what independence actually bought.",
+    "reversed": "Overworking the garden until nobody has time to sit in it."
   },
   {
     "name": "Ten of Pentacles",
     "arcana": "minor",
-    "meaning": "Gain, riches; family matters, archives, extraction, the abode of a family.",
-    "reversed": "Chance, fatality, loss, robbery, games of hazard; sometimes gift, dowry, pension."
+    "meaning": "Deep roots and long-game payoff; build something sturdy enough to outlive the week.",
+    "reversed": "Old expectations rattling in the attic; keep the heirloom, toss the dust."
   },
   {
     "name": "Page of Swords",
     "arcana": "minor",
-    "meaning": "Authority, overseeing, secret service, vigilance, spying, examination, and the qualities thereto belonging.",
-    "reversed": "More evil side of these qualities; what is unforeseen, unprepared state; sickness is also intimated."
+    "meaning": "Razor curiosity and fast radar; ask the blunt question nobody dared voice.",
+    "reversed": "All static and hot takes; check the source before swinging."
   },
   {
     "name": "Knight of Swords",
     "arcana": "minor",
-    "meaning": "Skill, bravery, capacity, defence, address, enmity, wrath, war, destruction, opposition, resistance, ruin. There is therefore a sense in which the card signifies death, but it carries this meaning only in its proximity to other cards of fatality.",
-    "reversed": "Imprudence, incapacity, extravagance."
+    "meaning": "Cut straight through the fog at full sprint; hesitation loses the edge.",
+    "reversed": "Charging headfirst into a revolving door. Aim before leaping."
   },
   {
     "name": "Queen of Swords",
     "arcana": "minor",
-    "meaning": "Widowhood, female sadness and embarrassment, absence, sterility, mourning, privation, separation.",
-    "reversed": "Malice, bigotry, artifice, prudery, bale, deceit."
+    "meaning": "Zero-fluff clarity with a cool blade; trim the excuse down to bare truth.",
+    "reversed": "Sharpness tipping into frostbite; precision does not require cruelty."
   },
   {
     "name": "King of Swords",
     "arcana": "minor",
-    "meaning": "Whatsoever arises out of the idea of judgment and all its connexions-power, command, authority, militant intelligence, law, offices of the crown, and so forth.",
-    "reversed": "Cruelty, perversity, barbarity, perfidy, evil intention."
+    "meaning": "Clean logic cuts the knot in one stroke; trust the cold read over the drama.",
+    "reversed": "Winning the courtroom argument while missing the human plot entirely."
   },
   {
     "name": "Ace of Swords",
     "arcana": "minor",
-    "meaning": "Triumph, the excessive degree in everything, conquest, triumph of force. It is a card of great force, in love as well as in hatred. The crown may carry a much higher significance than comes usually within the sphere of fortune-telling.",
-    "reversed": "The same, but the results are disastrous; another account says--conception, childbirth, augmentation, multiplicity."
+    "meaning": "A sudden flash of pure signal splits the confusion clean in half.",
+    "reversed": "Clouded premise; sharpen the question before drawing conclusions."
   },
   {
     "name": "Two of Swords",
     "arcana": "minor",
-    "meaning": "Conformity and the equipoise which it suggests, courage, friendship, concord in a state of arms; another reading gives tenderness, affection, intimacy. The suggestion of harmony and other favourable readings must be considered in a qualified manner, as Swords generally are not symbolical of beneficent forces in human affairs.",
-    "reversed": "Imposture, falsehood, duplicity, disloyalty."
+    "meaning": "Blindfold off, blades down; stalling a choice is still making one.",
+    "reversed": "Stalemate cracking open; the awkward truth turns out lighter than the waiting."
   },
   {
     "name": "Three of Swords",
     "arcana": "minor",
-    "meaning": "Removal, absence, delay, division, rupture, dispersion, and all that the design signifies naturally, being too simple and obvious to call for specific enumeration.",
-    "reversed": "Mental alienation, error, loss, distraction, disorder, confusion."
+    "meaning": "A clean sting clears the bad air faster than a polite bandage.",
+    "reversed": "Pulling the splinter out at last; the weather behind the storm is crisp."
   },
   {
     "name": "Four of Swords",
     "arcana": "minor",
-    "meaning": "Vigilance, retreat, solitude, hermit's repose, exile, tomb and coffin. It is these last that have suggested the design.",
-    "reversed": "Wise administration, circumspection, economy, avarice, precaution, testament."
+    "meaning": "Unplug the receiver for one honest beat; clarity walks in once the fan stops whirring.",
+    "reversed": "Restless half-rest that solves nothing; either lie down or get up."
   },
   {
     "name": "Five of Swords",
     "arcana": "minor",
-    "meaning": "Degradation, destruction, revocation, infamy, dishonour, loss, with the variants and analogues of these.",
-    "reversed": "The same; burial and obsequies."
+    "meaning": "Walk past the rigged duel; winning a petty fight still leaves empty pockets.",
+    "reversed": "Laying down an old grudge frees twice as much RAM as expected."
   },
   {
     "name": "Six of Swords",
     "arcana": "minor",
-    "meaning": "Journey by water, route, way, envoy, commissionary, expedient.",
-    "reversed": "Declaration, confession, publicity; one account says that it is a proposal of love."
+    "meaning": "Quiet crossing from choppy water to a calmer bank; pack light and do not look back.",
+    "reversed": "Dragging yesterday's anchor behind a boat that is ready to glide."
   },
   {
     "name": "Seven of Swords",
     "arcana": "minor",
-    "meaning": "Design, attempt, wish, hope, confidence; also quarrelling, a plan that may fail, annoyance. The design is uncertain in its import, because the significations are widely at variance with each other.",
-    "reversed": "Good advice, counsel, instruction, slander, babbling."
+    "meaning": "Clever side-door strategy beats marching straight into the front spotlights.",
+    "reversed": "A sly shortcut snagging on its own wire; play it straight this round."
   },
   {
     "name": "Eight of Swords",
     "arcana": "minor",
-    "meaning": "Bad news, violent chagrin, crisis, censure, power in trammels, conflict, calumny; also sickness.",
-    "reversed": "Disquiet, difficulty, opposition, accident, treachery; what is unforeseen; fatality."
+    "meaning": "Half the cage is chalk drawn on the floor; test one step forward.",
+    "reversed": "The knot loosens and the exit was unlocked the whole afternoon."
   },
   {
     "name": "Nine of Swords",
     "arcana": "minor",
-    "meaning": "Death, failure, miscarriage, delay, deception, disappointment, despair.",
-    "reversed": "Imprisonment, suspicion, doubt, reasonable fear, shame."
+    "meaning": "3am theater runs loud and lies big; verify the worry in daylight.",
+    "reversed": "Morning light shrinks last night's monster down to one manageable email."
   },
   {
     "name": "Ten of Swords",
     "arcana": "minor",
-    "meaning": "Whatsoever is intimated by the design; also pain, affliction, tears, sadness, desolation. It is not especially a card of violent death.",
-    "reversed": "Advantage, profit, success, favour, but none of these are permanent; also power and authority."
+    "meaning": "Rock bottom has a strange relief: the worst already happened, and dawn is cracking.",
+    "reversed": "Pulling the final pins out and stepping clear of a finished wreck."
   }
 ]

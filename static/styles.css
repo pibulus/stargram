@@ -2,12 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Root variables for theming - Neo-brutalist minimal */
+/* Root variables for theming - Soft Neo Toybrut CRT */
 :root {
-  --color-base: #0a0a0a;
-  --color-secondary: #1a1a1a;
+  --color-base: #07060d;
+  --color-secondary: #151126;
   --color-accent: #a855f7;
-  --color-text: #faf9f6;
+  --color-text: #fffef7;
   --color-border: #a855f7;
 }
 
@@ -19,7 +19,7 @@ body {
   /* Paint the UA-owned surfaces (iOS PWA home-indicator strip, overscroll,
      keyboard gaps) the app's own dark — unset they default to white/grey
      and show as a bar under the terminal in standalone mode. */
-  background: #0a0a0a;
+  background: #07060d;
   color-scheme: dark;
 }
 

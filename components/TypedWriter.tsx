@@ -8,6 +8,7 @@ import { useEffect, useRef } from "preact/hooks";
 import Typed from "typed.js";
 import SimpleTypeWriter from "../utils/simple-typewriter.js";
 import { sounds } from "../utils/sounds.ts";
+import { injectHumanPauses } from "../utils/typewriterPauses.ts";
 
 interface TypedWriterProps {
   /** Plain text to type */
@@ -49,7 +50,6 @@ export function TypedWriter({
   const typedRef = useRef<Typed | null>(null);
   const soundsRef = useRef<SimpleTypeWriter | null>(null);
   const lastContentRef = useRef<string>(""); // Track what we last typed
-  const pauseTimeoutRef = useRef<number | null>(null);
   const readerTookScrollRef = useRef(false); // Reader scrolled away mid-typing
 
   useEffect(() => {
@@ -84,11 +84,6 @@ export function TypedWriter({
     // Cleanup previous instance
     if (typedRef.current) {
       typedRef.current.destroy();
-    }
-
-    if (pauseTimeoutRef.current) {
-      clearTimeout(pauseTimeoutRef.current);
-      pauseTimeoutRef.current = null;
     }
 
     if (!enabled) {
@@ -129,9 +124,11 @@ export function TypedWriter({
       }
     };
 
-    // Watch for DOM changes to play sounds and add natural pauses
+    // Watch for DOM changes to play sounds, follow caret, and subtly vary speed.
+    // Sentence/clause pauses live inside the typed.js string itself via `^<ms>`
+    // markers (injectHumanPauses) so pauses land cleanly right after punctuation
+    // instead of leaking the first character of the next sentence.
     let lastLength = 0;
-    let lastChar = "";
     const observer = new MutationObserver(() => {
       if (!elementRef.current || !typedRef.current) return;
 
@@ -158,46 +155,16 @@ export function TypedWriter({
           requestAnimationFrame(followCaret);
         }
 
-        // Human rhythm: pause at real boundaries only. The whitespace guard
-        // means a boundary is confirmed by the character AFTER the mark —
-        // so "..." or "2026.08" never stutter, but a sentence end breathes.
-        // The resume has to be cancellable: without it, switching period
-        // mid-sentence leaves a timer that calls start() on a destroyed
-        // instance — or worse, on the replacement that's already typing.
+        // Subtle finger-pace wobble between pauses
         if (humanize) {
           const isWhitespace = /\s/.test(newChar);
-          let pauseMs = 0;
-          if (isWhitespace && /[.!?]/.test(lastChar)) {
-            pauseMs = 550 + Math.random() * 250; // sentence lands, breathe
-          } else if (isWhitespace && /[,;:—]/.test(lastChar)) {
-            pauseMs = 180 + Math.random() * 120; // clause tick
-          }
-
-          if (pauseMs > 0) {
-            const paused = typedRef.current;
-            paused.stop();
-            if (pauseTimeoutRef.current) {
-              clearTimeout(pauseTimeoutRef.current);
-            }
-            pauseTimeoutRef.current = globalThis.setTimeout(() => {
-              pauseTimeoutRef.current = null;
-              if (typedRef.current === paused) {
-                paused.start();
-              }
-            }, pauseMs);
-          } else {
-            // Between pauses the pace itself wobbles like fingers: quick
-            // within words, an occasional held breath before a new one.
-            const typedInstance = typedRef.current as Typed & {
-              typeSpeed: number;
-            };
-            typedInstance.typeSpeed = isWhitespace && Math.random() < 0.05
-              ? speed + 90 + Math.random() * 90
-              : Math.max(4, Math.round(speed * (0.7 + Math.random() * 0.5)));
-          }
+          const typedInstance = typedRef.current as Typed & {
+            typeSpeed: number;
+          };
+          typedInstance.typeSpeed = isWhitespace && Math.random() < 0.05
+            ? speed + 80 + Math.random() * 80
+            : Math.max(4, Math.round(speed * (0.72 + Math.random() * 0.48)));
         }
-
-        lastChar = newChar;
       }
 
       lastLength = newLength;
@@ -209,9 +176,13 @@ export function TypedWriter({
       subtree: true,
     });
 
-    // Start typing with typed.js — rhythm lives in the observer above
+    const rawSource = htmlText || text;
+    const typedSource = humanize ? injectHumanPauses(rawSource) : rawSource;
+
+    // Start typing with typed.js — sentence/clause pauses are baked into
+    // `typedSource` via `^<ms>` markers so punctuation lands cleanly.
     typedRef.current = new Typed(elementRef.current, {
-      strings: [htmlText || text],
+      strings: [typedSource],
       typeSpeed: speed,
       showCursor: false,
       contentType: htmlText ? "html" : "text",
@@ -246,10 +217,6 @@ export function TypedWriter({
       scrollHost?.removeEventListener("touchmove", markReaderScroll);
       if (typedRef.current) {
         typedRef.current.destroy();
-      }
-      if (pauseTimeoutRef.current) {
-        clearTimeout(pauseTimeoutRef.current);
-        pauseTimeoutRef.current = null;
       }
     };
   }, [text, htmlText, speed, enabled, humanize]);
