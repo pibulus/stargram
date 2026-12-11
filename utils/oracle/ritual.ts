@@ -54,7 +54,8 @@ const JOURNAL_KEY = ["oracle-journal"];
 // of waiting for 1:33am. The old keys age out on their own expiresIn.
 //   v2 — external reading APIs lead (2026-11-02)
 //   v3 — entropy-first oracle voice leads with loosened lenses (2026-12-07)
-const READING_SCHEMA = "v3";
+//   v4 — unified clear Stargram house voice, real sky + light entropy (2026-12-11)
+const READING_SCHEMA = "v4";
 // One line per rite used to mean one line for ARIES per rite — the other
 // eleven signs were never recorded, so the Oracle's memory of itself was a
 // twelfth of what it had written (docs/ORACLE_AUDIT.md). All twelve are

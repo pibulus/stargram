@@ -1,4 +1,4 @@
-import { assert, assertEquals, assertMatch } from "$std/assert/mod.ts";
+import { assert, assertEquals } from "$std/assert/mod.ts";
 import { injectHumanPauses } from "../utils/typewriterPauses.ts";
 import { buildPacket, buildSky } from "../utils/oracle/compose.ts";
 import { buildPrompt } from "../utils/oracle/voice.ts";
@@ -104,9 +104,11 @@ Deno.test("buildPrompt varies across signs and periods without Alan Watts lock",
   assert(pWeekly !== pMonthly);
   assert(pDaily !== pScorpio);
 
-  // Voice lens & structure present
-  assertMatch(pDaily, /VOICE LENS - [a-z0-9 -]+:/);
-  assertMatch(pDaily, /STRUCTURE - [a-z ]+:/);
+  // Unified clear voice without persona/prop complexity theater
+  assert(!pDaily.includes("VOICE LENS -"));
+  assert(!pDaily.includes("STRUCTURE -"));
+  assert(!pDaily.includes("Draw your opening image from the world of"));
+  assert(pDaily.includes("Quiet background note"));
 });
 
 Deno.test("oracle datasets (tarot, hexagrams, runes, slack) are complete, crisp, and clean", () => {
